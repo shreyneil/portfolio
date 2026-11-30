@@ -1,3 +1,3 @@
 # Portfolio
 
-Shreyash Sharma's portfolio: a single static page with an interactive career-journey chart and product case studies.
+Shreyash Sharma's portfolio: a static site with an interactive career journey (`index.html`) and a page of product case studies (`case-studies.html`).
