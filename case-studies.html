@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Case Studies</title>
+<meta name="description" content="Shreyash Sharma: product case studies in fintech, mobility, food delivery, edtech, healthcare and future tech.">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f5f9; --surface: #ffffff; --ink: #111a30; --muted: #55607a; --navy: #1f3f7a;
+    --line: #d5dbe8; --signal: #c9820c; --signal-soft: #fbf0d9; --band: #e9eef8; --teal: #0f7b6c; --teal-soft: #dff2ee;
+    --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0c1220; --surface: #131b2e; --ink: #e8ecf5; --muted: #9aa6c0; --navy: #8fb2f5;
+      --line: #27324b; --signal: #f0b441; --signal-soft: #2b2413; --band: #18233b; --teal: #4fcfb6; --teal-soft: #11302b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0c1220; --surface: #131b2e; --ink: #e8ecf5; --muted: #9aa6c0; --navy: #8fb2f5;
+    --line: #27324b; --signal: #f0b441; --signal-soft: #2b2413; --band: #18233b; --teal: #4fcfb6; --teal-soft: #11302b;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+  a { color: var(--navy); text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--signal); transform-origin: left; transform: scaleX(0); z-index: 10; }
+
+  header { padding: 40px 0 8px; }
+  .back { font-family: var(--mono); font-size: 14px; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--muted); margin-top: 26px; }
+  h1 { font-family: var(--display); font-stretch: 68%; font-weight: 800; font-size: clamp(40px, 7vw, 78px); line-height: .97; margin-top: 10px; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--navy); }
+  .lede { max-width: 66ch; margin-top: 18px; font-size: 18.5px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chip { font-family: var(--mono); font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .index { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+  .icard { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 16px 14px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, opacity .25s; }
+  .icard:hover { transform: translateY(-3px); border-color: var(--navy); box-shadow: 0 10px 24px -14px rgba(17, 26, 48, .5); }
+  .icard.hide { display: none; }
+  .ihead { display: flex; align-items: center; gap: 10px; }
+  .badge { flex: none; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 15px; color: #fff; letter-spacing: -.01em; }
+  .ihead small { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .icard b { display: block; font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 21px; line-height: 1.15; margin-top: 12px; }
+  .icard p { font-size: 15px; color: var(--muted); margin-top: 6px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag { font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 3px; background: var(--band); color: var(--navy); }
+
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; margin-top: 56px; align-items: start; }
+  .layout > main, article.case { min-width: 0; }
+  nav.toc { position: sticky; top: 24px; font-size: 14.5px; }
+  nav.toc p { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  nav.toc a { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 4px; text-decoration: none; color: var(--muted); border-left: 2px solid transparent; transition: background .2s, color .2s, border-color .2s; }
+  nav.toc a .badge { width: 22px; height: 22px; font-size: 10.5px; border-radius: 5px; }
+  nav.toc a.on { background: var(--surface); color: var(--ink); border-left-color: var(--signal); }
+
+  article.case { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 30px 32px 34px; margin-bottom: 28px; scroll-margin-top: 20px; }
+  .chead { display: flex; align-items: center; gap: 12px; }
+  .chead .badge { width: 44px; height: 44px; font-size: 19px; border-radius: 10px; }
+  .chead small { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  article h2 { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(28px, 4vw, 38px); line-height: 1.05; margin-top: 14px; text-wrap: balance; }
+  .tldr { margin-top: 16px; padding: 14px 16px; border-left: 4px solid var(--signal); background: var(--signal-soft); border-radius: 0 6px 6px 0; }
+  .tldr span { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--signal); font-weight: 600; }
+  .tldr p { margin-top: 4px; }
+  article h3 { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-top: 30px; display: flex; align-items: center; gap: 10px; }
+  article h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  article p.t, article li { font-size: 16px; }
+  article p.t { margin-top: 10px; max-width: 72ch; }
+  ul.dash { list-style: none; margin-top: 8px; }
+  ul.dash li { padding-left: 16px; position: relative; margin-top: 6px; max-width: 72ch; }
+  ul.dash li::before { content: ""; position: absolute; left: 0; top: .7em; width: 7px; height: 2px; background: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .facts span { font-size: 14px; padding: 4px 10px; border-radius: 4px; background: var(--band); }
+  .facts b { font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: var(--paper); }
+  .card b { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+  .card small { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.5; margin-top: 6px; }
+  .card ul { list-style: none; }
+  .card li { padding-left: 12px; position: relative; }
+  .card li::before { content: "·"; position: absolute; left: 2px; color: var(--muted); font-weight: 700; }
+  .card.win { border-color: var(--signal); box-shadow: inset 0 3px 0 var(--signal); }
+  .card .lv { font-family: var(--mono); font-size: 11.5px; padding: 1px 7px; border-radius: 3px; background: var(--band); color: var(--navy); display: inline-block; margin-top: 8px; }
+
+  .bars { margin-top: 14px; display: grid; gap: 9px; }
+  .bar { display: grid; grid-template-columns: minmax(130px, 240px) 1fr 54px; align-items: center; gap: 12px; font-size: 14.5px; }
+  .bar .track { height: 12px; border-radius: 999px; background: var(--band); overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 999px; background: var(--navy); width: var(--w); transform-origin: left; }
+  .bar.top .fill { background: var(--signal); }
+  .bar .v { font-family: var(--mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar.top .name { font-weight: 600; }
+  .formula { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .phases { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; counter-reset: ph; }
+  .phases div { flex: 1 1 180px; border: 1px dashed var(--line); border-radius: 6px; padding: 10px 12px; font-size: 14.5px; position: relative; }
+  .phases div::before { counter-increment: ph; content: "Phase " counter(ph); display: block; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+  ol.steps { list-style: none; counter-reset: st; margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  ol.steps li { counter-increment: st; padding: 10px 12px 10px 44px; position: relative; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); font-size: 14.5px; }
+  ol.steps li::before { content: counter(st); position: absolute; left: 12px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: var(--surface); font-family: var(--mono); font-size: 12px; display: grid; place-items: center; }
+  ol.steps b { display: block; font-weight: 600; }
+
+  .nsm { margin-top: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .nsm .star { font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 22px; line-height: 1.15; padding: 10px 14px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); }
+  .nsm small { font-family: var(--mono); font-size: 11.5px; color: var(--muted); display: block; }
+  .mchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .mchips span { font-size: 13.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
+  .mgroup { margin-top: 10px; }
+  .mgroup > b { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14.5px; }
+  table.cmp th, table.cmp td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.cmp th { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  table.cmp td:first-child { font-weight: 600; white-space: nowrap; }
+  .tablewrap { overflow-x: auto; }
+
+  .funnel { margin-top: 14px; display: grid; gap: 6px; }
+  .fstep { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 6px; background: var(--band); font-size: 14.5px; width: var(--w); min-width: 240px; }
+  .fstep b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .fstep.last { background: var(--signal-soft); }
+  .note { font-size: 13.5px; color: var(--muted); margin-top: 10px; font-style: italic; }
+
+  footer { margin-top: 30px; padding: 26px 0 56px; border-top: 2px solid var(--ink); font-family: var(--mono); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: no-preference) {
+    header > * { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+    header h1 { animation-delay: .06s; } header .lede { animation-delay: .16s; }
+    .index .icard { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms + 200ms); }
+    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .js .rv.in { opacity: 1; transform: none; }
+    .js .bars .fill { transform: scaleX(0); }
+    .js .bars.in .fill { animation: grow .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+    .js .funnel .fstep { opacity: 0; }
+    .js .funnel.in .fstep { animation: rise .5s ease both; animation-delay: calc(var(--i, 0) * 140ms); }
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    nav.toc { display: none; }
+    article.case { padding: 22px 18px 26px; }
+    .bar { grid-template-columns: 1fr 48px; }
+    .bar .name { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+<header>
+  <a class="back" href="./">← Back to the portfolio</a>
+  <p class="eyebrow">SHREYASH SHARMA · PRODUCT CASE STUDIES</p>
+  <h1>How I think about <em>product problems</em>, across seven very different ones.</h1>
+  <p class="lede">Case work from product interviews and competitions: fintech, field sales, mobility operations, food delivery, edtech, healthcare, and one set in 2050. Each one goes from the user and the problem to options, a prioritised decision, and how I'd measure it.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter case studies"></div>
+  <div class="index" id="index"></div>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Case studies"><p>On this page</p></nav>
+  <main id="cases"></main>
+</div>
+
+<footer>
+  <a href="./">← Back to the portfolio</a>
+  <a href="./#work">Work case studies</a>
+  <a href="https://www.linkedin.com/in/shreyash-sharma-b19918117/">LinkedIn</a>
+  <a href="https://github.com/shreyneil">GitHub</a>
+</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // Each case is data; render() turns whichever sections a case has into the page.
+  var CASES = [
+    { id: "payglocal", org: "PayGlocal", mark: "PG", color: "#0b5fff", year: "2024", kind: "Product case", theme: "Fintech",
+      title: "Link-based payments for small merchants",
+      one: "Which merchants should PayGlocal's payment links go after first, and what would make them switch?",
+      tldr: "Target SMEs and MSMEs first: they are underserved, cost-sensitive and need payments without integration work. Lead with a no-code link builder and an analytics dashboard, then add settlement, multi-mode and recurring links.",
+      context: "PayGlocal lets merchants accept cross-border payments in the customer's local currency, handling conversion, compliance and fraud. Its link-based product lets a merchant collect a payment without a website or gateway.",
+      segments: [
+        { name: "SMEs and MSMEs", note: "Chosen", win: true, pains: ["No quick-to-deploy payment solution", "Hard to track and reconcile payments", "No single place for invoices and transactions", "High cart abandonment"] },
+        { name: "E-commerce and social sellers", pains: ["Manual tracking and admin load", "Customer trust in manual payments", "Missed or forgotten payments", "Need mobile-first, automated requests"] },
+        { name: "Freelancers", pains: ["Delayed cross-border payments", "Hard to track who has paid", "High fees and conversion costs"] }
+      ],
+      whyTitle: "Why SMEs and MSMEs",
+      why: ["Underserved by traditional payment infrastructure because of cost and integration work", "A large, growing market that needs simple digital payments", "Low barrier to onboard, so a faster go-to-market", "Price-sensitive, so a no-setup product beats gateways on cost", "Room to cross-sell invoicing, recurring payments, loans and insurance later"],
+      options: [
+        { name: "No-code payment links", desc: "Create and share links over WhatsApp, SMS or email with no integration. A bakery can send a link right after an order.", solves: "No technical know-how or infrastructure" },
+        { name: "Instant or next-day settlement", desc: "Funds land right after the customer pays, so an event planner can pay vendors on time.", solves: "Delayed payments hurt liquidity" },
+        { name: "Multi-mode links", desc: "One link accepts UPI, wallets, cards and net banking.", solves: "Hard to offer flexible remote payments" },
+        { name: "Recurring payment links", desc: "Automatic charges for subscriptions, retainers and memberships.", solves: "Managing recurring payments" },
+        { name: "Analytics dashboard", desc: "Payment trends, preferred methods, peak times and predicted cash flow.", solves: "No insight from transaction data" }
+      ],
+      rice: { formula: "RICE = (Reach × Impact × Confidence) / Effort", rows: [["No-code payment links", 5.33], ["Analytics dashboard", 5.33], ["Multi-mode links", 4], ["Instant or next-day settlement", 3.375], ["Recurring payment links", 3.375]] },
+      phases: ["No-code links and the analytics dashboard", "Settlement, multi-mode and recurring links"],
+      forces: [["New entrants", "Moderate to high", "Low barriers to build link payments; incumbents have brand trust and scale."], ["Supplier power", "Low", "Banks, gateways and tech vendors are interchangeable with standard fees."], ["Buyer power", "High", "Merchants switch easily, are price-sensitive, and enterprises want custom deals."], ["Rivalry", "High", "Razorpay, Instamojo, Cashfree and PayU, with price pressure on fees."]],
+      takeaways: ["Differentiate on service, recurring payments and integrations rather than price", "Use cross-border strength: links with seamless currency conversion", "Partner with marketplaces, social platforms and POS providers for reach", "Ride the growth of social commerce" ] },
+
+    { id: "paytm-agents", org: "Paytm", mark: "P", color: "#00baf2", year: "2022", kind: "Product case", theme: "Fintech",
+      title: "Keeping field sales agents productive",
+      one: "Agents who onboard and upsell merchants peak early, then fade or leave. How should the agent app help?",
+      tldr: "Productivity peaks at 3 to 6 months and then falls, with attrition highest early on. I'd build an Optimiser first: recommended tasks, merchant context and an optimal daily route, with agent productivity as the north star.",
+      context: "Paytm has 2.5 Cr+ merchants and about 26,000 agents who visit them to onboard and to upsell QR codes, Soundbox, card machines, Khatabook and insurance. Every agent owns a territory and reports to a regional sales manager.",
+      facts: [["2.5 Cr+", "merchants"], ["~26,000", "field agents"], ["Apr to Oct 2022", "data window"]],
+      findings: ["Productivity rises, peaks at 3 to 6 months, then falls to its lowest", "Attrition dropped after August; likely causes are low motivation, seeing the job as temporary, and hard targets", "Tasks differ in difficulty, so productivity should be weighted by it"],
+      problems: [["Attrition in the first 3 months", "New relationships are hard, the app needs a tutorial, tasks are unfamiliar, and there are no rewards"], ["Productivity fades after 6 months", "No recognition, the easy tasks are done, and no visible career growth"], ["Very low productivity after 12 months", "Harder tasks and the same merchants in the same territory"]],
+      personas: [
+        { name: "The new joiner", meta: "Under 1 month · 28", pains: ["Merchants are hard to deal with", "I don't know the products well", "I can't use the app's features", "Merchants are hard to locate", "Everything takes longer"] },
+        { name: "The reward seeker", meta: "1 to 3 months · 24 · high productivity", pains: ["No rewards, so motivation drops", "Few new merchants to meet", "Won't keep working these hours for nothing"] },
+        { name: "The veteran", meta: "Over 12 months · 33 · low motivation", pains: ["No reason to do more", "Territory already onboarded, nothing to upsell", "Harder tasks than new joiners get"] }
+      ],
+      segments: [{ name: "Large merchants", pains: ["High footfall, tech-savvy, harder to deal with", "Use more products, such as multiple QR displays"] }, { name: "Medium merchants", pains: ["Open to tech that grows sales", "Loyal, with 3 to 4 free hours a day"] }, { name: "Small merchants", pains: ["Less tech knowledge, may lack a smartphone", "Busy at odd hours, hard to locate"] }],
+      segmentsTitle: "Merchant segments",
+      options: [
+        { name: "Optimiser", desc: "Merchant status, best time to meet and task difficulty; live location and calling; history of past visits; recommended tasks and an optimal route each morning.", solves: "Dealing with merchants, no guidance, no plan for the day" },
+        { name: "Trainer", desc: "Product e-learning in the agent's own language, and a buddy to shadow live sales.", solves: "Weak product knowledge, low confidence" },
+        { name: "Analyse & Grow", desc: "A monthly report of strengths and weak areas, with nearby agents who are strong there to learn from.", solves: "Agents don't know their weaknesses" },
+        { name: "Rewards", desc: "Monthly target rewards plus regional leaderboards for merchant rating, hard tasks and total tasks.", solves: "Low motivation, no recognition" }
+      ],
+      rice: { formula: "RICE = (Reach × Impact × Confidence) / Effort", rows: [["Optimiser", 5.33], ["Analyse & Grow", 4.5], ["Rewards", 4.5], ["Trainer", 3.375]] },
+      phases: ["Optimiser", "Analyse & Grow, and Rewards", "Trainer"],
+      deepTitle: "Deep dive: the Optimiser",
+      deep: [["Merchant profile", "Scale, rating, products used, pending tasks with time estimates, distance and past interactions"], ["Contact merchant", "Call ahead before visiting"], ["Reach the merchant", "Request live location and navigate, since many merchants relocate"], ["Ideal time to meet", "From transaction patterns by hour, Khatabook history, location and type"], ["Past meetings", "New agents see how earlier agents handled the same merchant"], ["Recommended tasks", "A suggested set for the day that the agent can edit"], ["Optimal route", "An ordered path with timings that fits the most tasks into the day"]],
+      nsm: "Agent productivity",
+      metrics: ["Optimal paths created", "Tasks completed per day", "Merchant visits per day", "Merchant profile views", "Live location and call CTR"] },
+
+    { id: "wati-uber", org: "WATI", mark: "W", color: "#25a36f", year: "2024", kind: "Product case", theme: "Mobility",
+      title: "An operations cockpit for Uber's city GMs",
+      one: "City general managers juggle supply, demand, pricing and incidents across many tools. What one dashboard would help most?",
+      tldr: "Start with dynamic driver allocation and a feedback loop: predict demand, send drivers where they're needed, and close the loop on ride feedback. Measure it by revenue per active driver per peak hour.",
+      context: "Uber connects about 3.9 million drivers with roughly 118 million monthly active consumers, earning a commission on each fare and using surge pricing to balance supply and demand. The dashboard would pull real-time ride, driver-app and feedback data, use ML for prediction, and scale by role and city.",
+      facts: [["~118M", "monthly active consumers"], ["~3.9M", "drivers"]],
+      segments: [{ name: "Drivers", pains: ["Full-time: over 30 hours a week", "Part-time: under 30 hours", "High-rated: 4.8 and above", "New: under 3 months", "Inactive: none in the past month"] }, { name: "Riders", pains: ["Frequent: several rides a week", "Casual: occasional", "Business: weekday travel", "Budget: UberGo, Auto", "Luxury: Black, XL"] }],
+      segmentsTitle: "Who the GM serves",
+      personas: [
+        { name: "The new GM", meta: "Under 1 month · 28", pains: ["Drivers and riders are hard to deal with", "Doesn't know all of Uber's services", "Can't see active riders or busy areas", "Every task takes longer"] },
+        { name: "The high performer", meta: "1 to 3 months · 30", pains: ["No reward for extra effort", "Can't match supply with demand efficiently", "Won't sustain the hours"] },
+        { name: "The veteran", meta: "Over 12 months · 33", pains: ["Knows the system is cumbersome; wants one place", "Harder tasks with no systematic way to tackle them"] }
+      ],
+      options: [
+        { name: "Dynamic allocation and feedback loop", desc: "Auto-dispatch drivers to demand, predict surges, run post-ride surveys and auto-respond to common issues.", solves: "Matching supply to demand, no single view" },
+        { name: "Surge pricing automation", desc: "Adjust surge in real time and warn drivers ahead of expected surges.", solves: "Fair pricing, fleet management" },
+        { name: "Driver performance", desc: "Incentives on completion, ratings and peak availability, with training in native languages.", solves: "Hard to see the fleet's gaps" },
+        { name: "Incident management", desc: "Flag serious incidents to the GM and track resolution with automated follow-ups.", solves: "Real-time safety and resolution" }
+      ],
+      rice: { formula: "RICE = (Reach × Impact × Confidence) / Effort", rows: [["Dynamic allocation and feedback loop", 5.33], ["Surge pricing automation", 4.5], ["Driver performance", 4.5], ["Incident management", 4.5]] },
+      phases: ["Dynamic allocation and feedback loop", "Surge automation, driver performance, incident management"],
+      deepTitle: "Deep dive: allocation and feedback",
+      deep: [["Driver and rider profile", "Vehicle, rating, pending tasks, distance and interaction history"], ["Contact", "Call or message any driver or rider"], ["Live location", "For safety and resolving disputes"], ["Trip history", "Ratings, fares, surge applied, pickup and drop"], ["Recommended routes", "A traffic heatmap of the routes that earn most at peak, with surge over time"], ["Optimal path", "Shown once a trip starts, so fare disputes can be settled with data"], ["Feedback view", "Search a driver to see reviews, flag them or open an incident, plus speeding and braking frequency"]],
+      nsm: "Revenue per active driver per peak hour",
+      metricGroups: [["Demand", ["Rider requests", "Completion rate", "Peak hours", "Satisfaction", "Cancellations"]], ["Supply", ["Active drivers", "Availability", "Driver retention", "Driver ratings", "Idle time"]], ["Operations", ["Wait time", "Ride duration", "Geo heatmaps", "Surge areas", "Incidents"]]] },
+
+    { id: "zomato", org: "Zomato", mark: "Z", color: "#e23744", year: "2022", kind: "Product case", theme: "Consumer",
+      title: "Making the wait between order and delivery count",
+      one: "Users stare at the tracking screen for half an hour. Can that time drive orders and revenue?",
+      tldr: "Zoma-Cents: a spin-the-wheel reward after ordering that pays out in an in-app currency, spendable across Zomato and partner vendors. It scores highest on BRICE and opens a commission revenue stream.",
+      pains: [["No gamification or nudge between ordering and delivery", "High", "High"], ["No articles or content to engage with in the app", "Medium", "Low"], ["No personalised, healthier diet guidance", "Medium", "Medium"], ["No grocery listing tied to mandi prices", "Medium", "Medium"], ["Can't customise the Zomaland experience", "Medium", "Medium"], ["Can't check if a coupon restaurant is busy before going", "Medium", "Medium"]],
+      options: [
+        { name: "Zoma-Cents", desc: "Spin a wheel after ordering to win Z-Cents, spendable on Zomato services and partner vendors. Zomato earns ads, listings and commission.", solves: "No nudge during the wait" },
+        { name: "Re-Zu-Ven-8", desc: "A diet persona from past orders that suggests meals, ingredients and calorie targets, with paid third-party health consults.", solves: "No personalised diet experience" },
+        { name: "MyZoArtist", desc: "Users vote on Zomaland artists, followed by a reveal, with premium tiers for people willing to pay more.", solves: "Zomaland isn't customer-driven" },
+        { name: "Grocery Stock Exchange", desc: "An evening hour of prices that move with demand: near-perishables cheaper, high-demand items at a premium.", solves: "No dynamic grocery pricing" },
+        { name: "NuZ-4-U", desc: "Short articles and news about ingredients and commodities.", solves: "Nothing to read in the app" }
+      ],
+      rice: { formula: "BRICE = (Business importance × Reach × Impact × Confidence) / Effort", rows: [["Zoma-Cents", 360], ["Re-Zu-Ven-8", 288], ["MyZoArtist", 189], ["Grocery Stock Exchange", 171], ["NuZ-4-U", 147]] },
+      deepTitle: "What Zoma-Cents needs",
+      deep: [["Vendor marketplace", "Third-party vendors integrated through a listing platform"], ["In-app currency", "Backend support for transactions in Z-Cents"], ["Cloud capacity", "Network and storage to run it at Zomato's scale"]],
+      metrics: ["Active Zoma-Cents accounts", "Z-Cents transactions", "Revenue from third-party integrations"],
+      counter: "Counter-metric: users may spend their time in the marketplace instead of ordering food, so watch active ordering users." },
+
+    { id: "buildd", org: "Buildd", mark: "B", color: "#6c4cf5", year: "2024", kind: "Product teardown", theme: "Edtech",
+      title: "Teardown: Buildd against Duolingo, Memrise and Brilliant",
+      one: "What do the best learning apps do for engagement that Buildd doesn't yet?",
+      tldr: "Buildd's learning loop is solid, but it lacks competition and sensory reward, and its social feed can be gamed. Add leaderboards, sound and animation, learning reminders, and a fixed daily BIQ reward.",
+      compare: { cols: ["Buildd", "Memrise", "Duolingo", "Brilliant"], rows: [["Unlocking", "In order", "Random, mixed with premium", "In order, on a progress map", "Random, on a progress map"], ["Streaks", "Yes, plus a BIQ score", "Yes", "Yes, with gems and tries", "Yes"], ["Competition", "None", "None", "Leaderboard", "Leaderboard"], ["Content", "Learn section and social feed", "Real-life conversation videos and songs", "Interactive questions, review and rewards", "Design thinking, rules and practice"]] },
+      options: [
+        { name: "Leaderboards", desc: "Gamify learning so people compete and complete.", solves: "No competitive layer" },
+        { name: "Sensory feedback", desc: "Sounds and animation on answer options.", solves: "Options and content feel ordinary" },
+        { name: "Streak-aware app icon", desc: "The icon changes when a streak is lost compared with when you're active.", solves: "Weak pull back into the app" },
+        { name: "Learning reminders", desc: "Let users set reminders, then use that data to recommend courses.", solves: "No reminder system" },
+        { name: "Fixed daily BIQ", desc: "Give 50 to 100 BIQ once per daily visit instead of for re-reading the same social posts.", solves: "BIQ can be farmed" },
+        { name: "Cleaner social cards", desc: "Replace random viewers and upvoters with clickable view and upvote icons.", solves: "Noisy social feed" }
+      ],
+      metricGroups: [["Engagement", ["Time spent per session and day", "Session duration"]], ["Completion", ["Lesson completion rate", "Course completion rate"]], ["Retention", ["Daily active users", "Return rate"]], ["Progression", ["Skill progression", "Skill strength"]], ["Feedback", ["Content ratings", "Periodic surveys"]]] },
+
+    { id: "nebula", org: "Media.Net", mark: "M", color: "#ff6a13", year: "2022", kind: "Product case", theme: "Future tech",
+      title: "Nebula: a companion app for space tourists in 2050",
+      one: "Design an app that acquires and engages users on a space-tourism flight, and size the market.",
+      tldr: "An AR view that acts as a tour guide through the window is the highest-value feature: it drives engagement for tourists, a paid scientific mode for researchers, and word of mouth through tour operators. I sized the 2050 opportunity at about $400M.",
+      context: "Assumptions: the app partners with space agencies and has access to ship resources; tour operators mandate a health band; screens are transparent and flexible; and tourists stay aboard the ship, observing much longer journeys than today's.",
+      options: [
+        { name: "Profile", desc: "Personal health, on-board purchases, the ship's location and tour details." },
+        { name: "Social", desc: "A network of everyone on board, grouped by cabin, interests and reasons for travel." },
+        { name: "Planner", desc: "Pre-flight trip booking, accommodation and preparation." },
+        { name: "AR Zone", desc: "Point at anything outside and learn what it is.", win: true },
+        { name: "3D maps", desc: "Explore destinations in depth before you arrive." },
+        { name: "Events", desc: "Alerts to look outside at passing phenomena, and operator broadcasts." },
+        { name: "Connect", desc: "Paid e-postcards home over the ship's reserved channel." },
+        { name: "Direct feed", desc: "Live streams from external cameras, recorded for after the trip." }
+      ],
+      optionsTitle: "Eight features",
+      stories: [
+        { goal: "Engagement", who: "An adventurer tourist", pain: "Doesn't know what to look for or what they're seeing", value: "Point the device at the window for details on anything in view", firm: "More time in the app, and live mapping data for other revenue", risk: "Privacy, and too much detail", fix: "Share data only back on Earth, strip in-cabin footage with ML, and use map-style zoom" },
+        { goal: "Acquisition", who: "A researcher", pain: "No way to get live data on distant bodies from Earth", value: "Sensor data from across the ship in a usable format, as a premium scientific mode", firm: "A research customer base that spreads the app", risk: "Data discrepancies or irrelevant data", fix: "State the margin of error upfront and let users pick their field" },
+        { goal: "Awareness", who: "A tour operator and pilot", pain: "Relies on static manuals and scans passengers by hand", value: "3D cues for equipment and every passenger's vitals at a glance", firm: "Operators recommend the app to their customers", risk: "Malfunction at a critical moment, and health-data hesitancy", fix: "Keep manuals at hand and explain why data is needed, with privacy first" }
+      ],
+      heart: [["Happiness", "Store ratings"], ["Engagement", "App usage time"], ["Adoption", "New registrations"], ["Retention", "Repeat customers"], ["Task success", "Default choice for first-time travellers"]],
+      roadmap: ["Show data for the selected object", "Collect scientific data from the ship", "Identify machines and people", "Identify extraterrestrial objects", "Turn manuals and vitals into 3D cues"],
+      funnel: [["Human passengers to space in 2050", "~14,245"], ["Tourists (70%)", "~9,972"], ["Tourists who take a virtual guide (30%)", "~3,000"]],
+      revenue: [["App access as a virtual tour guide", 367.2], ["Scientific mode for researchers", 27.6], ["E-postcards", 9.0]],
+      revenueNote: "A hypothetical 2050 market model, built from Virgin Galactic crew trends, historical human spaceflights per decade, and what tourists pay guides on Earth today." },
+
+    { id: "telamed", org: "ISB Tel-A-Med", mark: "ISB", color: "#8a1538", year: "2022", kind: "Case competition", theme: "Healthcare",
+      title: "Virtual care, telehealth or telemedicine?",
+      one: "Team MythBusters, IIM Calcutta. National finalist (1 of 11) and campus winner among 300+ teams.",
+      tldr: "Accessibility and availability of care need the whole spectrum, but the focus should be telehealth: it covers both medical and non-medical services. Its growth will hold if consumer worries about technology security are addressed.",
+      compareTitle: "Three models compared",
+      compare: { cols: ["Virtual care", "Telehealth", "Telemedicine"], rows: [["What it is", "Virtual visits between clinicians and patients", "ICT for promoting and protecting health, medical and non-medical", "Treating conditions without meeting in person"], ["Scope", "All the ways patients and providers interact remotely", "The broadest: healing at a distance", "Extends physical reach; a part of telehealth"], ["Purpose", "Online appointments, fast check-ins, remote monitoring", "Efficient, patient-centred care without financial or physical barriers", "Common ailments, chronic conditions, specialist care"], ["Technology", "Phones and apps: chat, video, audio", "Video, broadband, wearables, web networks", "Audio and video, secure email, remote monitoring"]] },
+      findings: ["Telehealth made up more than 32% of office and outpatient visits in April 2020", "Regulatory changes that enabled telehealth were made permanent, though post-pandemic affordability is unclear", "Remote clinics widen access to specialists and second opinions, but in-depth diagnostics still need equipment", "Connectivity, internet access and security remain constraints, especially in developing markets"],
+      findingsTitle: "Evidence" }
+  ];
+
+  // ---- render ----
+  var THEMES = ["All"].concat(CASES.map(function (c) { return c.theme; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
+  var chips = document.getElementById("chips"), index = document.getElementById("index"), toc = document.getElementById("toc"), main = document.getElementById("cases");
+  function badge(c) { return '<span class="badge" style="background:' + c.color + '" aria-hidden="true">' + esc(c.mark) + "</span>"; }
+  function list(a) { return '<ul class="dash">' + a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
+  function h3(t) { return "<h3>" + esc(t) + "</h3>"; }
+
+  THEMES.forEach(function (t, i) {
+    var b = document.createElement("button"); b.className = "chip"; b.textContent = t; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function () {
+      chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      index.querySelectorAll(".icard").forEach(function (cd) { cd.classList.toggle("hide", t !== "All" && cd.getAttribute("data-theme") !== t); });
+    });
+    chips.appendChild(b);
+  });
+
+  CASES.forEach(function (c, i) {
+    var a = document.createElement("a"); a.className = "icard"; a.href = "#" + c.id; a.style.setProperty("--i", i); a.setAttribute("data-theme", c.theme);
+    a.innerHTML = '<div class="ihead">' + badge(c) + "<small>" + esc(c.org) + " · " + esc(c.year) + "<br>" + esc(c.kind) + "</small></div><b>" + esc(c.title) + "</b><p>" + esc(c.one) + '</p><div class="tags"><span class="tag">' + esc(c.theme) + "</span></div>";
+    index.appendChild(a);
+    var t = document.createElement("a"); t.href = "#" + c.id; t.innerHTML = badge(c) + "<span>" + esc(c.org) + "</span>"; toc.appendChild(t);
+
+    var h = '<div class="chead">' + badge(c) + "<small>" + esc(c.org) + " · " + esc(c.year) + " · " + esc(c.kind) + " · " + esc(c.theme) + "</small></div>" +
+      "<h2>" + esc(c.title) + '</h2><p class="t">' + esc(c.one) + "</p>" +
+      '<div class="tldr rv"><span>The answer</span><p>' + esc(c.tldr) + "</p></div>";
+    if (c.context) h += h3("Context") + '<p class="t">' + esc(c.context) + "</p>";
+    if (c.facts) h += '<div class="facts">' + c.facts.map(function (f) { return "<span><b>" + esc(f[0]) + "</b> " + esc(f[1]) + "</span>"; }).join("") + "</div>";
+    if (c.findings) h += h3(c.findingsTitle || "What the data says") + list(c.findings);
+    if (c.problems) h += h3("Problems") + '<div class="grid">' + c.problems.map(function (p) { return '<div class="card"><b>' + esc(p[0]) + "</b><p>" + esc(p[1]) + "</p></div>"; }).join("") + "</div>";
+    if (c.pains) h += h3("Pain points, by reach and value") + '<div class="tablewrap"><table class="cmp"><thead><tr><th>Pain point</th><th>Reach</th><th>Value</th></tr></thead><tbody>' +
+      c.pains.map(function (p) { return "<tr><td style=\"white-space:normal;font-weight:400\">" + esc(p[0]) + "</td><td>" + esc(p[1]) + "</td><td>" + esc(p[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    if (c.segments) h += h3(c.segmentsTitle || "Segments") + '<div class="grid">' + c.segments.map(function (s) {
+      return '<div class="card' + (s.win ? " win" : "") + '"><b>' + esc(s.name) + "</b>" + (s.note ? "<small>" + esc(s.note) + "</small>" : "") + "<ul>" + s.pains.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>";
+    }).join("") + "</div>";
+    if (c.why) h += h3(c.whyTitle) + list(c.why);
+    if (c.personas) h += h3("Personas") + '<div class="grid">' + c.personas.map(function (p) {
+      return '<div class="card"><b>' + esc(p.name) + "</b><small>" + esc(p.meta) + "</small><ul>" + p.pains.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+    }).join("") + "</div>";
+    if (c.compare) h += h3(c.compareTitle || "Side by side") + '<div class="tablewrap"><table class="cmp"><thead><tr><th></th>' + c.compare.cols.map(function (x) { return "<th>" + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      c.compare.rows.map(function (r) { return "<tr>" + r.map(function (x) { return "<td>" + esc(x) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+    if (c.options) {
+      var topName = c.rice ? c.rice.rows.slice().sort(function (a, b) { return b[1] - a[1]; })[0][0] : null;
+      h += h3(c.optionsTitle || (c.rice ? "Options" : "Recommendations")) + '<div class="grid">' + c.options.map(function (o) {
+        var win = o.win || o.name === topName;
+        return '<div class="card' + (win ? " win" : "") + '"><b>' + esc(o.name) + "</b><p>" + esc(o.desc) + "</p>" + (o.solves ? '<span class="lv">Solves: ' + esc(o.solves) + "</span>" : "") + "</div>";
+      }).join("") + "</div>";
+    }
+    if (c.rice) {
+      var max = Math.max.apply(null, c.rice.rows.map(function (r) { return r[1]; }));
+      var rows = c.rice.rows.slice().sort(function (a, b) { return b[1] - a[1]; });
+      h += h3("Prioritisation") + '<div class="bars rv">' + rows.map(function (r, j) {
+        return '<div class="bar' + (r[1] === rows[0][1] ? " top" : "") + '" style="--i:' + j + '"><span class="name">' + esc(r[0]) + '</span><span class="track"><span class="fill" style="--w:' + (r[1] / max * 100).toFixed(1) + '%;display:block"></span></span><span class="v">' + (Math.round(r[1] * 100) / 100) + "</span></div>";
+      }).join("") + '</div><p class="formula">' + esc(c.rice.formula) + "</p>";
+    }
+    if (c.phases) h += '<div class="phases">' + c.phases.map(function (p) { return "<div>" + esc(p) + "</div>"; }).join("") + "</div>";
+    if (c.deep) h += h3(c.deepTitle) + '<ol class="steps">' + c.deep.map(function (d) { return "<li><b>" + esc(d[0]) + "</b>" + esc(d[1]) + "</li>"; }).join("") + "</ol>";
+    if (c.stories) h += h3("Three user stories for the AR view") + '<div class="grid">' + c.stories.map(function (s) {
+      return '<div class="card"><small>Goal: ' + esc(s.goal) + "</small><b>" + esc(s.who) + "</b><ul><li>Pain: " + esc(s.pain) + "</li><li>For them: " + esc(s.value) + "</li><li>For the business: " + esc(s.firm) + "</li><li>Risk: " + esc(s.risk) + "</li><li>Mitigation: " + esc(s.fix) + "</li></ul></div>";
+    }).join("") + "</div>";
+    if (c.roadmap) h += h3("Roadmap") + '<ol class="steps">' + c.roadmap.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ol>";
+    if (c.forces) h += h3("Five forces") + '<div class="grid">' + c.forces.map(function (f) { return '<div class="card"><b>' + esc(f[0]) + "</b><small>" + esc(f[1]) + "</small><p>" + esc(f[2]) + "</p></div>"; }).join("") + "</div>";
+    if (c.takeaways) h += h3("How to win") + list(c.takeaways);
+    if (c.nsm) h += h3("Measuring it") + '<div class="nsm"><div><small>North star</small><div class="star">' + esc(c.nsm) + "</div></div></div>";
+    if (c.metrics) h += (c.nsm ? "" : h3("Measuring it")) + '<div class="mchips">' + c.metrics.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>";
+    if (c.metricGroups) h += (c.nsm ? "" : h3("Measuring it")) + c.metricGroups.map(function (g) { return '<div class="mgroup"><b>' + esc(g[0]) + '</b><div class="mchips">' + g[1].map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div></div>"; }).join("");
+    if (c.heart) h += h3("Measuring it: HEART") + '<div class="grid">' + c.heart.map(function (x) { return '<div class="card"><b>' + esc(x[0]) + "</b><p>" + esc(x[1]) + "</p></div>"; }).join("") + "</div>";
+    if (c.counter) h += '<p class="note">' + esc(c.counter) + "</p>";
+    if (c.funnel) {
+      h += h3("Market sizing") + '<div class="funnel rv">' + c.funnel.map(function (f, j) {
+        return '<div class="fstep' + (j === c.funnel.length - 1 ? " last" : "") + '" style="--i:' + j + ";--w:" + (100 - j * 22) + '%"><span>' + esc(f[0]) + "</span><b>" + esc(f[1]) + "</b></div>";
+      }).join("") + "</div>";
+    }
+    if (c.revenue) {
+      var rmax = Math.max.apply(null, c.revenue.map(function (r) { return r[1]; }));
+      var total = c.revenue.reduce(function (s, r) { return s + r[1]; }, 0);
+      h += h3("Revenue model, first year (2050)") + '<div class="bars rv">' + c.revenue.map(function (r, j) {
+        return '<div class="bar' + (j === 0 ? " top" : "") + '" style="--i:' + j + '"><span class="name">' + esc(r[0]) + '</span><span class="track"><span class="fill" style="--w:' + (r[1] / rmax * 100).toFixed(1) + '%;display:block"></span></span><span class="v">$' + r[1] + "M</span></div>";
+      }).join("") + '</div><p class="formula">Total ≈ $' + Math.round(total) + "M</p>" + '<p class="note">' + esc(c.revenueNote) + "</p>";
+    }
+    var art = document.createElement("article"); art.className = "case"; art.id = c.id; art.innerHTML = h;
+    main.appendChild(art);
+  });
+
+  // ---- reveal, scroll spy, progress ----
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var rvs = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    rvs.forEach(function (n) { io.observe(n); });
+    var links = toc.querySelectorAll("a");
+    var spy = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle("on", l.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    main.querySelectorAll("article.case").forEach(function (a) { spy.observe(a); });
+  } else rvs.forEach(function (n) { n.classList.add("in"); });
+  var bar = document.getElementById("progress");
+  function prog() { var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }
+  addEventListener("scroll", prog, { passive: true }); prog();
+})();
+</script>
+</body>
+</html>
