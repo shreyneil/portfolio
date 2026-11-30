@@ -142,6 +142,35 @@
   .stg li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 2px; background: var(--muted); }
   .n { font-weight: 600; background: var(--signal-soft); padding: 0 4px; border-radius: 3px; white-space: nowrap; }
 
+  #chart .path.base { stroke-opacity: .28; }
+  #chart .path.done { stroke-width: 3.5; }
+  #chart .olab { font-size: 11.5px; fill: var(--navy); font-weight: 600; letter-spacing: .02em; }
+  #chart .runner { pointer-events: none; }
+  #chart .rdot { fill: var(--navy); stroke: var(--surface); stroke-width: 2.5; }
+  #chart .rglow { fill: var(--navy); opacity: .18; }
+  #chart .ctip { pointer-events: none; }
+  #chart .ctip rect { fill: var(--ink); }
+  #chart .ctip text { fill: var(--paper); font-family: var(--body); font-size: 13.5px; font-weight: 600; }
+  #chart .ctip .t2 { font-family: var(--mono); font-size: 11.5px; font-weight: 400; opacity: .8; }
+
+  /* open source */
+  .osstats { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin-top: 20px; }
+  .osstats > div b { display: block; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 44px; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .osstats > div span { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .osstats .go-btn { margin-left: auto; text-decoration: none; }
+  .oss { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 18px; }
+  .osscard { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 4px; padding: 14px 16px 16px; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+  .osscard:hover { transform: translateY(-2px); box-shadow: 0 6px 18px -10px rgba(17, 26, 48, .45); }
+  .osscard small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .osscard h3 { font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 22px; line-height: 1.15; margin-top: 2px; }
+  .osscard p { font-size: 15px; line-height: 1.5; margin-top: 8px; flex: 1; }
+  .osscard .count { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+  .dots { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  .prdot { width: 16px; height: 16px; border-radius: 50%; background: var(--signal); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--signal); transition: transform .15s ease; }
+  .prdot:hover, .prdot:focus-visible { transform: scale(1.35); }
+  .osscard .more { font-family: var(--mono); font-size: 13px; margin-top: 10px; }
+  .ossnote { color: var(--muted); font-size: 15px; margin-top: 12px; }
+
   .spikecard, .tab { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
   .spikecard:hover, .tab:hover { transform: translateY(-2px); box-shadow: 0 6px 18px -10px rgba(17, 26, 48, .45); }
   .tab[aria-selected="true"]:hover { box-shadow: inset 4px 0 0 var(--navy), 0 6px 18px -10px rgba(17, 26, 48, .45); }
@@ -204,6 +233,9 @@
     header .links { animation-delay: .32s; }
     .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
     .js .reveal.in { opacity: 1; transform: none; }
+    .js .oss.in .osscard { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
+    .js .oss.in .prdot { animation: pop .4s ease both; animation-delay: calc(var(--i, 0) * 90ms + var(--j, 0) * 45ms + 350ms); }
+    #chart .rglow { animation: pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
     .js .spikes.in .spikecard { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 100ms); }
     .detail > div { animation: fadeUp .35s ease both; }
     .detail > div + div { animation-delay: .06s; }
@@ -251,6 +283,7 @@
     <a href="#journey">Journey</a>
     <a href="#network">Graph</a>
     <a href="#work">Case studies</a>
+    <a href="#opensource">Open source</a>
     <a href="https://www.linkedin.com/in/shreyash-sharma-b19918117/">LinkedIn</a>
     <a href="https://github.com/shreyneil">GitHub</a>
     <a href="#contact">Contact</a>
@@ -280,7 +313,7 @@
       <span><i class="lg-spk"></i>Highlight</span>
       <span><i class="lg-side"></i>Internship or side work</span>
     </div>
-    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1100 430" role="group" aria-label="Career journey chart, 2014 to 2026"></svg></div>
+    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1100 480" role="group" aria-label="Career journey chart, from before college to 2026"></svg></div>
     <div class="detail" id="detail" aria-live="polite"></div>
   </div>
 </section>
@@ -316,6 +349,19 @@
   </div>
 </section>
 
+<section id="opensource">
+  <h2>Open source</h2>
+  <p class="sub">Code merged into other people's projects, from student days onward. Each dot is a merged pull request; click one to open it on GitHub.</p>
+  <div class="osstats">
+    <div><b data-count="14">14</b><span>merged pull requests</span></div>
+    <div><b data-count="4">4</b><span>projects</span></div>
+    <div><b>2017–2021</b><span>contributing</span></div>
+    <a class="go-btn" href="https://github.com/shreyneil">See my GitHub →</a>
+  </div>
+  <div class="oss" id="osslist"></div>
+  <p class="ossnote">Also: the <a href="https://github.com/FOSSEE-Internship/FOSSEE-Image-Processing-Toolbox">FOSSEE image-processing toolbox for Scilab</a>, built during the IIT Bombay research internship.</p>
+</section>
+
 <footer id="contact">
   <h2>Contact</h2>
   <p class="sub">I'm interested in platform, developer-facing, and AI product problems.</p>
@@ -331,18 +377,35 @@
 (function () {
   "use strict";
   var NOW = 2026.92;
-  var LEVELS = ["B.Tech", "Software Engineer", "Engineer 2", "MBA", "Product Manager", "Product Manager 2", "Senior PM"];
+  var LEVELS = ["Before college", "B.Tech", "Software Engineer", "Engineer 2", "MBA", "Product Manager", "Product Manager 2", "Senior PM"];
 
   // type: stage (a step on the line), spike (a highlight), side (internship or side work)
+  // "Before college" is drawn compressed at the far left (not to scale) so it stays small.
   var ITEMS = [
-    { id: "btech", type: "stage", kind: "education", level: 0, start: 2014.6, end: 2018.55, when: "2014 to 2018",
+    { id: "school", type: "stage", kind: "education", level: 0, start: 2012.75, end: 2013.5, when: "Up to 2013", short: "School",
+      title: "Before college", org: "Jawahar Vidya Mandir, Shyamali",
+      body: "District top 1% in AISSE 2011 with a 10 CGPA, All India Rank 1 in Chemistry in NSTSE 2011 among 32K+ candidates, and an international rank of 624 in the International Mathematics Olympiad.",
+      nums: [] },
+    { id: "btech", type: "stage", kind: "education", level: 1, start: 2014.6, end: 2018.55, when: "2014 to 2018", short: "Manipal",
       title: "B.Tech in Computer Science", org: "Manipal Institute of Technology",
       body: "Where the engineering base comes from. I spent a summer at IIT Bombay building an image-processing toolbox in C++, and made my first open-source contributions before graduating.",
+      nums: [["1 of 30", "of 400+ applicants offered a Wipro Digital role"]] },
+    { id: "oracle", type: "spike", kind: "engineering", on: "btech", t: 2015.8, when: "Oct 2015",
+      title: "Oracle award of achievement in Java", org: "Oracle",
+      body: "Recognised for Java programming as part of Oracle's workforce development programme.",
       nums: [] },
     { id: "iitb", type: "side", kind: "engineering", start: 2017.37, end: 2017.55, when: "May to Jul 2017",
       title: "Summer Research Intern", org: "IIT Bombay (FOSSEE)",
       body: "Built an image-processing and computer-vision toolbox for Scilab, writing C++ wrapper functions over OpenCV.",
-      nums: [] },
+      nums: [["500+", "applicants for the internship"]] },
+    { id: "cosmos", type: "spike", kind: "opensource", on: "btech", t: 2017.8, when: "Oct 2017",
+      title: "Algorithm merged into OpenGenus Cosmos", org: "Open source",
+      body: "Added an algorithm for finding the diameter of a binary tree to Cosmos, OpenGenus's open-source library of algorithms.",
+      link: ["See the pull request", "https://github.com/OpenGenus/cosmos/pull/1982"], nums: [] },
+    { id: "retriever", type: "spike", kind: "opensource", on: "btech", t: 2018.22, when: "Jan to Mar 2018",
+      title: "Top contributor to weecology's Data Retriever", org: "Open source",
+      body: "Ten pull requests merged in three months: new public datasets, insert limits that work across every database engine, and developer docs. A top contributor while preparing for Google Summer of Code 2018.",
+      link: ["See the pull requests", "https://github.com/weecology/retriever/pulls?q=is%3Apr+author%3Ashreyneil+is%3Amerged"], nums: [["10", "merged pull requests"]] },
     { id: "nasscom", type: "spike", kind: "engineering", on: "btech", t: 2017.56, when: "Jul 2017",
       title: "Presented my toolbox at a NASSCOM conference", org: "IIT Bombay",
       body: "The image-processing toolbox I built over the summer was presented at a NASSCOM conference held at IIT Bombay.",
@@ -354,36 +417,41 @@
     { id: "gfg", type: "side", kind: "engineering", start: 2018.7, end: 2019.7, when: "2018 to 2019",
       title: "Technical writer", org: "GeeksforGeeks",
       body: "Wrote eight technical articles. One, on Java's just-in-time compiler, has been read more than 218,000 times.",
+      link: ["Read the Just-in-time compiler article", "https://www.geeksforgeeks.org/java/just-in-time-compiler/"],
       nums: [["218K+", "views on one article"]] },
-    { id: "philips1", type: "stage", kind: "engineering", level: 1, start: 2018.85, end: 2021.2, when: "Nov 2018 to Mar 2021",
+    { id: "philips1", type: "stage", kind: "engineering", level: 2, start: 2018.85, end: 2021.2, when: "Nov 2018 to Mar 2021", short: "Philips",
       title: "Software Development Engineer", org: "Philips",
       body: "Built hospital software used by healthcare institutions around the world, including business logic for the complex requirements of Japanese hospitals.",
-      nums: [["500+", "healthcare institutions"], ["25+", "functional modules"], ["1,200", "engineering hours saved a year"]] },
+      nums: [["500+", "healthcare institutions"], ["25+", "functional modules"], ["1,200", "engineering hours saved a year"], ["98%", "code coverage on the audit service"]] },
     { id: "promo1", type: "spike", kind: "engineering", on: "philips2", t: 2021.21, when: "Mar 2021",
       title: "Fast-track promotion to Engineer 2", org: "Philips",
       body: "Promoted ahead of schedule after two consecutive years rated a top performer across two business units.",
       nums: [["2", "years as top performer"]] },
-    { id: "philips2", type: "stage", kind: "engineering", level: 2, start: 2021.2, end: 2021.45, when: "Mar to Jun 2021",
+    { id: "philips2", type: "stage", kind: "engineering", level: 3, start: 2021.2, end: 2021.45, when: "Mar to Jun 2021",
       title: "Software Development Engineer 2", org: "Philips",
       body: "A short stretch at the next level before leaving for business school, having decided I wanted to choose what gets built, not only build it.",
-      nums: [] },
+      nums: [["50%", "faster processing in the Loads module"], ["20%", "higher defect resolution rate"]] },
     { id: "cpython", type: "spike", kind: "opensource", on: "philips2", t: 2021.4, when: "2021",
       title: "Two contributions to CPython merged", org: "Open source",
       body: "Two documentation fixes merged into CPython, the reference implementation of the Python language.",
       link: ["See the pull requests", "https://github.com/python/cpython/pulls?q=is%3Apr+author%3Ashreyneil"], nums: [] },
-    { id: "mba", type: "stage", kind: "education", level: 3, start: 2021.45, end: 2023.3, when: "2021 to 2023",
+    { id: "mba", type: "stage", kind: "education", level: 4, short: "IIM Calcutta", start: 2021.45, end: 2023.3, when: "2021 to 2023",
       title: "MBA", org: "Indian Institute of Management, Calcutta",
       body: "The switch from engineering to product. Two years of strategy, pricing, and case work, with a product internship in between.",
       nums: [] },
     { id: "vmware", type: "side", kind: "product", start: 2022.28, end: 2022.46, when: "Apr to Jun 2022",
       title: "Product Management Intern", org: "VMware",
       body: "Worked on strategy for cloud service offerings with teams across three regions, and benchmarked portfolio costs against the major cloud providers.",
-      nums: [["5+", "cloud offerings"], ["15+", "configurations benchmarked"]] },
+      nums: [["5+", "cloud offerings"], ["15+", "configurations benchmarked"], ["30+", "offerings in a discount calculator"]] },
     { id: "isb", type: "spike", kind: "education", on: "mba", t: 2022.7, when: "2022",
       title: "National finalist, ISB Tel-A-Med case competition", org: "IIM Calcutta",
       body: "One of 11 national finalist teams, and campus winner among more than 300 teams.",
       nums: [["1 of 11", "national finalists"], ["300+", "teams on campus"]] },
-    { id: "paytm", type: "stage", kind: "product", level: 4, start: 2023.45, end: 2024.45, when: "Jun 2023 to Jun 2024",
+    { id: "prodathon", type: "spike", kind: "education", on: "mba", t: 2022.98, when: "During the MBA",
+      title: "Campus finalist, Prod-a-thon at IIM Bangalore", org: "IIM Calcutta",
+      body: "One of 8 campus finalist teams from 1,500+ in IIM Bangalore's product competition, and a campus finalist at MI Summit-4.",
+      nums: [["1 of 8", "from 1,500+ teams"], ["1 of 10", "at MI Summit-4"]] },
+    { id: "paytm", type: "stage", kind: "product", level: 5, short: "Paytm", start: 2023.45, end: 2024.45, when: "Jun 2023 to Jun 2024",
       title: "Product Manager", org: "Paytm",
       body: "Co-owned the bill-payments category. Built real-time and warehouse pipelines that read bill messages from 84 billers.",
       nums: [["₹21.3B", "category GMV"], ["10.3M", "monthly transactions"], ["150M+", "messages parsed in 5 months"]] },
@@ -391,18 +459,18 @@
       title: "Top performer among 10+ product managers", org: "Paytm",
       body: "Ranked first in the department and in the top 10 across the business unit, in my first full-time product role.",
       nums: [["Top 10", "PMs in the business unit"]] },
-    { id: "ts1", type: "stage", kind: "product", level: 5, start: 2025.0, end: 2026.6, when: "Jan 2025 to Aug 2026",
+    { id: "ts1", type: "stage", kind: "product", level: 6, short: "ThoughtSpot", start: 2025.0, end: 2026.6, when: "Jan 2025 to Aug 2026",
       title: "Product Manager 2", org: "ThoughtSpot",
       body: "Owned product analytics and usage intelligence for the platform: the data models and dashboards customers use to see adoption, consumption, and performance.",
-      nums: [["900+", "customers"], ["55%", "more active users of Collections in a quarter"]] },
+      nums: [["900+", "customers"], ["55%", "more active users of Collections in a quarter"], ["5+", "admin observability dashboards"], ["800+", "customers on Spotter and Analyst Studio observability"], ["5+", "VPT connections for enterprise customers"]] },
     { id: "models", type: "spike", kind: "product", on: "ts1", t: 2025.95, when: "2025",
       title: "Five usage data models shipped in 12 months", org: "ThoughtSpot",
       body: "A complete usage-intelligence layer built inside the product, later extended to the AI agent and notebook products.",
       nums: [["5", "data models"], ["12", "months"]] },
-    { id: "ts2", type: "stage", kind: "product", level: 6, start: 2026.6, end: NOW, when: "Aug 2026 to now",
+    { id: "ts2", type: "stage", kind: "product", level: 7, start: 2026.6, end: NOW, when: "Aug 2026 to now",
       title: "Senior Product Manager", org: "ThoughtSpot",
       body: "Own CI/CD and version control for the Embedded business, plus object lifecycle and data pipelines in the core platform.",
-      nums: [["100+", "customer clusters on Object IDs"], ["3", "teams building Recycle Bin"], ["400+", "accounts reconciled weekly by an agent"]] },
+      nums: [["100+", "customer clusters on Object IDs"], ["150+", "embedded customers with deployment failures fixed"], ["3", "teams building Recycle Bin"], ["400+", "accounts reconciled weekly by an agent"], ["6", "pricing pipelines consolidated"]] },
     { id: "promo2", type: "spike", kind: "product", on: "ts2", t: 2026.62, when: "Aug 2026",
       title: "Promoted to Senior Product Manager in 19 months", org: "ThoughtSpot",
       body: "From Product Manager 2 to Senior Product Manager in under two years.",
@@ -419,8 +487,9 @@
   // ---------- chart ----------
   var NS = "http://www.w3.org/2000/svg";
   var svg = document.getElementById("chart");
-  var W = 1100, H = 430, L = 150, R = 40, T = 70, B = 96;
-  var X0 = 2014.4, X1 = 2027.15;
+  var W = 1100, H = 480, L = 150, R = 40, T = 104, B = 96;
+  var X0 = 2012.55, X1 = 2027.15;
+  var reduceM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   function x(t) { return L + (t - X0) / (X1 - X0) * (W - L - R); }
   var stepH = (H - T - B) / (LEVELS.length - 1);
   function y(level) { return H - B - level * stepH; }
@@ -435,13 +504,16 @@
     el("line", { class: "grid", x1: x(yr), x2: x(yr), y1: T - 46, y2: H - B + 8 });
     el("text", { class: "yr", x: x(yr), y: H - 14, "text-anchor": "middle" }).textContent = yr;
   }
+  // the pre-college step is compressed, so mark it as such instead of giving it years
+  el("text", { class: "yr", x: x(2013.12), y: H - 14, "text-anchor": "middle" }).textContent = "earlier";
+  el("line", { class: "grid", x1: x(2014.2), x2: x(2014.2), y1: T - 46, y2: H - B + 8, "stroke-dasharray": "2 4" });
   LEVELS.forEach(function (name, i) {
     el("line", { class: "grid", x1: L - 6, x2: W - R, y1: y(i), y2: y(i), "stroke-dasharray": "1 5" });
     var t = el("text", { class: "lvl", x: L - 12, y: y(i) + 4, "text-anchor": "end" }); t.textContent = name;
   });
   el("text", { class: "lvl", x: L - 12, y: H - B + 44, "text-anchor": "end" }).textContent = "Also";
   el("line", { class: "now", x1: x(NOW), x2: x(NOW), y1: T - 46, y2: H - B + 8 });
-  var nowT = el("text", { class: "yr", x: x(NOW) - 6, y: T - 50, "text-anchor": "end" }); nowT.textContent = "today";
+  var nowT = el("text", { class: "yr", x: x(NOW) + 5, y: H - B + 22, "text-anchor": "start" }); nowT.textContent = "today";
 
   var stages = ITEMS.filter(function (i) { return i.type === "stage"; });
   var spikes = ITEMS.filter(function (i) { return i.type === "spike"; });
@@ -457,8 +529,8 @@
     nodes[s.id] = g;
   });
 
-  // the line, with spikes as real excursions
-  var d = "", gaps = [];
+  // the line, with spikes as real excursions; a spike close to the previous one is drawn taller
+  var d = "", gaps = [], prevKx = -1e9, prevTall = false;
   stages.forEach(function (s, i) {
     var yy = y(s.level), prev = stages[i - 1];
     if (!prev) d += "M" + x(s.start) + " " + yy;
@@ -466,15 +538,21 @@
     else d += " L" + x(s.start) + " " + y(prev.level) + " L" + x(s.start) + " " + yy;
     spikes.filter(function (k) { return k.on === s.id; }).sort(function (a, b) { return a.t - b.t; }).forEach(function (k) {
       var kx = x(k.t);
+      var tall = kx - prevKx < 34 && !prevTall, h = tall ? SPIKE + 26 : SPIKE;
       var left = Math.max(kx - HALF, x(s.start));
-      d += " L" + left + " " + yy + " L" + kx + " " + (yy - SPIKE) + " L" + (kx + HALF) + " " + yy;
-      k.px = kx; k.py = yy - SPIKE;
+      d += " L" + left + " " + yy + " L" + kx + " " + (yy - h) + " L" + (kx + HALF) + " " + yy;
+      k.px = kx; k.py = yy - h; prevKx = kx; prevTall = tall;
     });
     d += " L" + x(s.end) + " " + yy;
+    if (s.short) el("text", { class: "olab", x: x(s.start) + 4, y: yy + 17 }).textContent = s.short;
   });
   gaps.forEach(function (g) { el("path", { class: "gap", d: "M" + g[0] + " " + g[1] + " L" + g[2] + " " + g[1] + " L" + g[2] + " " + g[3] }); });
-  var path = el("path", { class: "path draw", d: d });
+  // a faint full line, plus a solid copy revealed up to the current point by a clip
+  var path = el("path", { class: "path base draw", d: d });
   try { path.style.setProperty("--len", Math.ceil(path.getTotalLength())); } catch (e) { path.classList.remove("draw"); }
+  var defs = el("defs", {});
+  var progRect = el("rect", { x: 0, y: 0, width: 0, height: H }, el("clipPath", { id: "progclip" }, defs));
+  var pathDone = el("path", { class: "path done", d: d, "clip-path": "url(#progclip)" });
 
   // side work lane
   var gSides = el("g", {});
@@ -498,6 +576,67 @@
   });
   var cursor = el("line", { class: "cursor", x1: 0, x2: 0, y1: T - 46, y2: H - B + 8, visibility: "hidden" });
   var slab = el("text", { class: "slab", x: 0, y: 0 });
+
+  // runner: a marker that travels along the staircase to whatever is selected
+  var runner = el("g", { class: "runner" });
+  el("circle", { class: "rglow", r: 13 }, runner);
+  el("circle", { class: "rdot", r: 6.5 }, runner);
+  function lineY(t) { var lv = stages[0].level; stages.forEach(function (s) { if (t >= s.start) lv = s.level; }); return y(lv); }
+  function tAt(px) { return X0 + (px - L) / (W - L - R) * (X1 - X0); }
+  var cur = { x: x(X0), y: y(stages[0].level) }, runAnim = 0, firstRun = true;
+  function placeRunner(px, py) {
+    cur.x = px; cur.y = py;
+    progRect.setAttribute("width", Math.max(0, px + 1).toFixed(1));
+    runner.setAttribute("transform", "translate(" + px.toFixed(1) + " " + py.toFixed(1) + ")");
+  }
+  function runTo(it) {
+    var tx, ty;
+    if (it.type === "spike") { tx = it.px; ty = it.py; }
+    else if (it.type === "stage") { tx = x(it.start); ty = y(it.level); }
+    else { tx = x(it.start); ty = lineY(it.start); }
+    if (runAnim) cancelAnimationFrame(runAnim);
+    if (reduceM) { placeRunner(tx, ty); return; }
+    var fx = cur.x, fy = cur.y, dur = firstRun ? 1700 : 750, t0 = null; firstRun = false;
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      var px = fx + (tx - fx) * e, py = lineY(tAt(px));
+      if (e < 0.15) py = fy + (py - fy) * (e / 0.15);
+      if (e > 0.82) py = py + (ty - py) * ((e - 0.82) / 0.18);
+      placeRunner(px, py);
+      runAnim = k < 1 ? requestAnimationFrame(step) : 0;
+    }
+    runAnim = requestAnimationFrame(step);
+  }
+  placeRunner(cur.x, cur.y);
+
+  // hover tooltip on the chart
+  var ctip = el("g", { class: "ctip", visibility: "hidden" });
+  var ctipR = el("rect", { rx: 5, x: 0, y: 0, height: 50 }, ctip);
+  var ctipT = el("text", {}, ctip);
+  var ct1 = el("tspan", { x: 12, y: 21 }, ctipT), ct2 = el("tspan", { class: "t2", x: 12, y: 39 }, ctipT);
+  var ctipId = null, ctipW = 0;
+  function chartPt(e) {
+    var m = svg.getScreenCTM(); if (!m) return null;
+    var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(m.inverse());
+  }
+  svg.addEventListener("pointermove", function (e) {
+    var g = e.target.closest("[data-id]");
+    if (!g || e.pointerType === "touch") { ctip.setAttribute("visibility", "hidden"); ctipId = null; return; }
+    var it = byId[g.getAttribute("data-id")], p = chartPt(e); if (!p) return;
+    if (ctipId !== it.id) {
+      ctipId = it.id;
+      ct1.textContent = it.title.length > 50 ? it.title.slice(0, 49) + "…" : it.title;
+      ct2.textContent = it.when + " · " + it.org;
+      ctipW = Math.max(ct1.getComputedTextLength(), ct2.getComputedTextLength()) + 24;
+      ctipR.setAttribute("width", ctipW.toFixed(0));
+    }
+    var tx = Math.max(4, Math.min(W - ctipW - 4, p.x + 14)), ty = p.y - 64;
+    if (ty < 2) ty = p.y + 18;
+    ctip.setAttribute("transform", "translate(" + tx.toFixed(1) + " " + ty.toFixed(1) + ")");
+    ctip.setAttribute("visibility", "visible");
+  });
+  svg.addEventListener("pointerleave", function () { ctip.setAttribute("visibility", "hidden"); ctipId = null; });
 
   // ---------- detail panel ----------
   var detail = document.getElementById("detail");
@@ -534,6 +673,7 @@
       var ks = spikes.filter(function (k) { return k.on === it.id; });
       if (ks.length) related = '<p class="body" style="color:var(--muted)">Highlights in this stage: ' + ks.map(function (k) { return '<a href="#journey" data-go="' + k.id + '">' + esc(k.title) + "</a>"; }).join(" · ") + "</p>";
     }
+    runTo(it);
     var parts = itemParts(it);
     detail.innerHTML = "<div>" + parts.left + "</div><div>" + parts.right + related + "</div>";
     if (graphApi && !(opts && opts.fromGraph)) graphApi.mark(id);
@@ -585,7 +725,7 @@
     stop(); filter = b.getAttribute("data-f");
     this.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
     Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle("dim", filter !== "all" && byId[k].kind !== filter); });
-    path.classList.toggle("dim", filter !== "all" && filter !== "product" && filter !== "engineering" && filter !== "education");
+    [path, pathDone].forEach(function (p) { p.classList.toggle("dim", filter !== "all" && filter !== "product" && filter !== "engineering" && filter !== "education"); });
     if (graphApi) graphApi.filter(filter);
     var list = visible();
     if (list.length && !list.some(function (it) { return it.id === current; })) select(list[list.length - 1].id, { scroll: true });
@@ -926,12 +1066,54 @@
     };
   })();
 
+  // ---------- open source ----------
+  var OSS = [
+    { name: "Data Retriever", repo: "weecology/retriever", when: "Jan to Mar 2018",
+      desc: "A tool that downloads, cleans and installs public datasets. I added new datasets, made insert limits work across every database engine, and wrote developer docs. A top contributor while preparing for Google Summer of Code 2018.",
+      prs: [[1034, "Engine fix in engine.py"], [1036, "Conda-Forge developer docs"], [1040, "GDP dataset"], [1035, "Insert limits across all engines"], [1044, "Developer docs update"], [1046, "ND-GAIN dataset"], [1043, "Breeding Bird Survey NLCD dataset"], [1093, "Partners in Flight species assessment dataset"], [1082, "NLA dataset"], [1096, "GloBI interactions dataset"]],
+      all: "https://github.com/weecology/retriever/pulls?q=is%3Apr+author%3Ashreyneil+is%3Amerged" },
+    { name: "Google TensorFlow", repo: "tensorflow/tensorflow", when: "Dec 2017",
+      desc: "A fix in TensorFlow's batch-normalisation layer, with a unit test, merged into the main project while I was still a student.",
+      prs: [[14785, "Batch-normalisation layer fix with a unit test"]] },
+    { name: "CPython", repo: "python/cpython", when: "May 2021",
+      desc: "Two documentation fixes merged into CPython, the reference implementation of the Python language.",
+      prs: [[25742, "bpo-41277: correct values in the os.setxattr() docs"], [25779, "bpo-43815: lambda callback docs fix"]] },
+    { name: "OpenGenus Cosmos", repo: "OpenGenus/cosmos", when: "Oct 2017",
+      desc: "Added an algorithm for finding the diameter of a binary tree to Cosmos, OpenGenus's open-source library of algorithms.",
+      prs: [[1982, "Diameter of a binary tree"]] }
+  ];
+  var osl = document.getElementById("osslist");
+  OSS.forEach(function (p, i) {
+    var c = document.createElement("article"); c.className = "osscard"; c.style.setProperty("--i", i);
+    var dots = p.prs.map(function (pr, j) {
+      return '<a class="prdot" style="--j:' + j + '" href="https://github.com/' + p.repo + "/pull/" + pr[0] + '" title="#' + pr[0] + ": " + esc(pr[1]) + '" aria-label="Pull request ' + pr[0] + ": " + esc(pr[1]) + '"></a>';
+    }).join("");
+    c.innerHTML = "<small>" + esc(p.repo) + " · " + esc(p.when) + "</small><h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
+      '<div class="count">' + p.prs.length + " merged pull request" + (p.prs.length > 1 ? "s" : "") + '</div><div class="dots">' + dots + "</div>" +
+      (p.all ? '<a class="more" href="' + p.all + '">See them all on GitHub →</a>' : "");
+    osl.appendChild(c);
+  });
+  function countUp(elm) {
+    var target = +elm.getAttribute("data-count"); if (reduceM || !target) return;
+    var t0 = null;
+    (function step(now) {
+      if (t0 === null) t0 = now;
+      var k = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+      elm.textContent = Math.round(target * e);
+      if (k < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+
   // ---------- reveal sections as they scroll in ----------
-  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, footer > *");
+  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, section > .osstats, section > .oss, section > .ossnote, footer > *");
   revealEls.forEach(function (n) { n.classList.add("reveal"); });
   if ("IntersectionObserver" in window) {
     var rio = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); } });
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in"); rio.unobserve(en.target);
+        en.target.querySelectorAll("[data-count]").forEach(countUp);
+      });
     }, { rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach(function (n) { rio.observe(n); });
   } else revealEls.forEach(function (n) { n.classList.add("in"); });
