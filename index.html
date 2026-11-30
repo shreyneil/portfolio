@@ -154,6 +154,11 @@
   #chart .ctip .t2 { font-family: var(--mono); font-size: 11.5px; font-weight: 400; opacity: .8; }
 
   /* open source */
+  .impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; margin-top: 26px; max-width: 860px; }
+  .impact > div { border-left: 3px solid var(--line); padding-left: 12px; }
+  .impact b { display: block; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 36px; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .impact span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12px; line-height: 1.35; color: var(--muted); }
+  @media (max-width: 720px) { .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } .impact b { font-size: 30px; } }
   .osstats { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin-top: 20px; }
   .osstats > div b { display: block; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 44px; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
   .osstats > div span { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
@@ -227,9 +232,10 @@
   @keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   @media (prefers-reduced-motion: no-preference) {
-    header .eyebrow, header h1, header .lede, header .links { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+    header .eyebrow, header h1, header .lede, header .impact, header .links { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
     header h1 { animation-delay: .08s; }
     header .lede { animation-delay: .2s; }
+    header .impact { animation-delay: .26s; }
     header .links { animation-delay: .32s; }
     header .orgs { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: .44s; }
     .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
@@ -411,11 +417,17 @@
 <header>
   <p class="eyebrow">SHREYASH SHARMA · SENIOR PRODUCT MANAGER · BENGALURU</p>
   <h1>Engineer turned product manager, building the <em>platform layer</em> for data and AI products.</h1>
-  <p class="lede">Twelve years from a computer science degree to owning CI/CD and version control for an embedded analytics platform. The chart below is the whole journey; click any step or spike to read it.</p>
+  <p class="lede">Two and a half years as an engineer at Philips, an MBA at IIM Calcutta, then three years in product at Paytm and ThoughtSpot. I now own CI/CD and version control for an embedded analytics platform.</p>
+  <div class="impact" aria-label="Impact at a glance">
+    <div><b>900+</b><span>customers on the usage data models I shipped</span></div>
+    <div><b>100+</b><span>customer clusters adopted Object IDs</span></div>
+    <div><b>150M+</b><span>bill messages parsed at Paytm in 5 months</span></div>
+    <div><b>19 mo</b><span>from Product Manager 2 to Senior PM</span></div>
+  </div>
   <div class="links">
+    <a href="#work">Case studies</a>
     <a href="#journey">Journey</a>
     <a href="#network">Graph</a>
-    <a href="#work">Case studies</a>
     <a href="case-studies.html">More cases</a>
     <a href="#opensource">Open source</a>
     <a href="https://www.linkedin.com/in/shreyash-sharma-b19918117/">LinkedIn</a>
@@ -424,6 +436,15 @@
   </div>
   <div class="orgs" id="orgs" aria-label="Where I have worked and studied"></div>
 </header>
+
+<section id="work">
+  <h2>Case studies</h2>
+  <p class="sub">Five pieces of real work. Each reads as a pipeline: the problem, the decision I made, and what changed.</p>
+  <div class="cs">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Case studies"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</section>
 
 <section id="journey">
   <h2>Career journey</h2>
@@ -453,6 +474,13 @@
   </div>
 </section>
 
+<section id="spikes">
+  <h2>Career spikes</h2>
+  <p class="sub">The highlights since I started working, in order. Selecting one shows it on the chart.</p>
+  <div class="spikes" id="spikelist"></div>
+  <button class="btn" id="earlier" style="margin-top:14px" aria-expanded="false"></button>
+</section>
+
 <section id="network">
   <h2>Career graph</h2>
   <p class="sub">The same journey as a network. Stages connect in order; highlights, side work and case studies branch off the stage they belong to. Hover to trace connections, drag a node to pull the graph around, click to read.</p>
@@ -466,21 +494,6 @@
     </div>
     <div class="chart-scroll"><svg id="graph" viewBox="0 0 1100 600" role="group" aria-label="Career graph: stages, highlights, side work and case studies as connected nodes"></svg></div>
     <div class="detail" id="gdetail" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="spikes">
-  <h2>Career spikes</h2>
-  <p class="sub">The highlights, in order. Selecting one shows it on the chart.</p>
-  <div class="spikes" id="spikelist"></div>
-</section>
-
-<section id="work">
-  <h2>Case studies</h2>
-  <p class="sub">Five pieces of real work. Each reads as a pipeline: the problem, the decision I made, and what changed.</p>
-  <div class="cs">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Case studies"></div>
-    <div class="panel" id="panel" role="tabpanel"></div>
   </div>
 </section>
 
@@ -901,11 +914,22 @@
 
   // ---------- spike cards ----------
   var sl = document.getElementById("spikelist");
+  // student-era highlights (before the first full-time job) sit behind a toggle so recent work leads
+  var EARLY = 2018.85, earlyCards = [];
   spikes.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (k, idx) {
     var b = document.createElement("button"); b.className = "spikecard"; b.style.setProperty("--i", idx);
+    if (k.t < EARLY) { b.hidden = true; earlyCards.push(b); }
     b.innerHTML = "<small>" + orgBadge(k.org, "sm") + esc(k.when) + " · " + esc(k.org) + "</small><b>" + esc(k.title) + "</b>";
     b.addEventListener("click", function () { stop(); select(k.id, { scroll: true }); document.getElementById("journey").scrollIntoView(); });
     sl.appendChild(b);
+  });
+  var eb = document.getElementById("earlier");
+  function earlyLabel(open) { eb.textContent = open ? "Hide student-era highlights" : "Show " + earlyCards.length + " student-era highlights"; eb.setAttribute("aria-expanded", open); }
+  earlyLabel(false);
+  eb.addEventListener("click", function () {
+    var open = eb.getAttribute("aria-expanded") !== "true";
+    earlyCards.forEach(function (c) { c.hidden = !open; });
+    earlyLabel(open);
   });
 
   // ---------- case studies ----------
@@ -914,7 +938,7 @@
       one: "Letting customers move dashboards from development to production the way they move code.",
       problem: "Embedded customers run separate development, staging, and production environments. Content was promoted by hand, and each environment gave the same object a different system ID, so promotions created duplicates and environments drifted apart.",
       decision: ["Made a customer-defined Object ID the single source of truth, with no fallback to system IDs.", "Shaped the new Git APIs around four verbs: configure, commit, promote, deploy.", "Ran a small customer beta before widening scope, and planned the migration off the older APIs."],
-      result: ["Object IDs adopted on <span class='n'>100+</span> customer clusters.", "New version control APIs in customer beta.", "Deployment failures addressed for <span class='n'>150+</span> embedded customers."] },
+      result: ["Object IDs adopted on <span class='n'>100+</span> customer clusters.", "New version control APIs in customer beta.", "Fixed deployment failures for <span class='n'>150+</span> embedded customers."] },
     { where: "ThoughtSpot · 2025 to 2026", title: "Usage intelligence inside the product",
       one: "A live answer to: is this platform being used, by whom, and at what cost?",
       problem: "Customer teams were learning about low adoption at renewal time, not before. Usage, consumption, and query performance lived in spreadsheets and support tickets.",
