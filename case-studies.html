@@ -66,6 +66,9 @@
   nav.toc { position: sticky; top: 24px; font-size: 14.5px; }
   nav.toc p { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
   nav.toc a { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 4px; text-decoration: none; color: var(--muted); border-left: 2px solid transparent; transition: background .2s, color .2s, border-color .2s; }
+  .badge.logo { background: #fff; padding: 3px; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .1); overflow: hidden; }
+  .badge.logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 4px; }
+  nav.toc a .badge.logo { padding: 2px; }
   nav.toc a .badge { width: 22px; height: 22px; font-size: 10.5px; border-radius: 5px; }
   nav.toc a.on { background: var(--surface); color: var(--ink); border-left-color: var(--signal); }
 
@@ -192,7 +195,7 @@
 
   // Each case is data; render() turns whichever sections a case has into the page.
   var CASES = [
-    { id: "payglocal", org: "PayGlocal", mark: "PG", color: "#0b5fff", year: "2024", kind: "Product case", theme: "Fintech",
+    { id: "payglocal", org: "PayGlocal", mark: "PG", color: "#0b5fff", logo: "https://www.google.com/s2/favicons?sz=128&domain=payglocal.in", year: "2024", kind: "Product case", theme: "Fintech",
       title: "Link-based payments for small merchants",
       one: "Which merchants should PayGlocal's payment links go after first, and what would make them switch?",
       tldr: "Target SMEs and MSMEs first: they are underserved, cost-sensitive and need payments without integration work. Lead with a no-code link builder and an analytics dashboard, then add settlement, multi-mode and recurring links.",
@@ -216,7 +219,7 @@
       forces: [["New entrants", "Moderate to high", "Low barriers to build link payments; incumbents have brand trust and scale."], ["Supplier power", "Low", "Banks, gateways and tech vendors are interchangeable with standard fees."], ["Buyer power", "High", "Merchants switch easily, are price-sensitive, and enterprises want custom deals."], ["Rivalry", "High", "Razorpay, Instamojo, Cashfree and PayU, with price pressure on fees."]],
       takeaways: ["Differentiate on service, recurring payments and integrations rather than price", "Use cross-border strength: links with seamless currency conversion", "Partner with marketplaces, social platforms and POS providers for reach", "Ride the growth of social commerce" ] },
 
-    { id: "paytm-agents", org: "Paytm", mark: "P", color: "#00baf2", year: "2022", kind: "Product case", theme: "Fintech",
+    { id: "paytm-agents", org: "Paytm", mark: "P", color: "#00baf2", logo: "https://www.google.com/s2/favicons?sz=128&domain=paytm.com", year: "2022", kind: "Product case", theme: "Fintech",
       title: "Keeping field sales agents productive",
       one: "Agents who onboard and upsell merchants peak early, then fade or leave. How should the agent app help?",
       tldr: "Productivity peaks at 3 to 6 months and then falls, with attrition highest early on. I'd build an Optimiser first: recommended tasks, merchant context and an optimal daily route, with agent productivity as the north star.",
@@ -244,7 +247,7 @@
       nsm: "Agent productivity",
       metrics: ["Optimal paths created", "Tasks completed per day", "Merchant visits per day", "Merchant profile views", "Live location and call CTR"] },
 
-    { id: "wati-uber", org: "WATI", mark: "W", color: "#25a36f", year: "2024", kind: "Product case", theme: "Mobility",
+    { id: "wati-uber", org: "WATI", mark: "W", color: "#25a36f", logo: "https://www.google.com/s2/favicons?sz=128&domain=wati.io", year: "2024", kind: "Product case", theme: "Mobility",
       title: "An operations cockpit for Uber's city GMs",
       one: "City general managers juggle supply, demand, pricing and incidents across many tools. What one dashboard would help most?",
       tldr: "Start with dynamic driver allocation and a feedback loop: predict demand, send drivers where they're needed, and close the loop on ride feedback. Measure it by revenue per active driver per peak hour.",
@@ -270,7 +273,7 @@
       nsm: "Revenue per active driver per peak hour",
       metricGroups: [["Demand", ["Rider requests", "Completion rate", "Peak hours", "Satisfaction", "Cancellations"]], ["Supply", ["Active drivers", "Availability", "Driver retention", "Driver ratings", "Idle time"]], ["Operations", ["Wait time", "Ride duration", "Geo heatmaps", "Surge areas", "Incidents"]]] },
 
-    { id: "zomato", org: "Zomato", mark: "Z", color: "#e23744", year: "2022", kind: "Product case", theme: "Consumer",
+    { id: "zomato", org: "Zomato", mark: "Z", color: "#e23744", logo: "https://www.google.com/s2/favicons?sz=128&domain=zomato.com", year: "2022", kind: "Product case", theme: "Consumer",
       title: "Making the wait between order and delivery count",
       one: "Users stare at the tracking screen for half an hour. Can that time drive orders and revenue?",
       tldr: "Zoma-Cents: a spin-the-wheel reward after ordering that pays out in an in-app currency, spendable across Zomato and partner vendors. It scores highest on BRICE and opens a commission revenue stream.",
@@ -288,7 +291,7 @@
       metrics: ["Active Zoma-Cents accounts", "Z-Cents transactions", "Revenue from third-party integrations"],
       counter: "Counter-metric: users may spend their time in the marketplace instead of ordering food, so watch active ordering users." },
 
-    { id: "buildd", org: "Buildd", mark: "B", color: "#6c4cf5", year: "2024", kind: "Product teardown", theme: "Edtech",
+    { id: "buildd", org: "Buildd", mark: "B", color: "#6c4cf5", logo: "https://www.google.com/s2/favicons?sz=128&domain=buildd.co", year: "2024", kind: "Product teardown", theme: "Edtech",
       title: "Teardown: Buildd against Duolingo, Memrise and Brilliant",
       one: "What do the best learning apps do for engagement that Buildd doesn't yet?",
       tldr: "Buildd's learning loop is solid, but it lacks competition and sensory reward, and its social feed can be gamed. Add leaderboards, sound and animation, learning reminders, and a fixed daily BIQ reward.",
@@ -303,7 +306,7 @@
       ],
       metricGroups: [["Engagement", ["Time spent per session and day", "Session duration"]], ["Completion", ["Lesson completion rate", "Course completion rate"]], ["Retention", ["Daily active users", "Return rate"]], ["Progression", ["Skill progression", "Skill strength"]], ["Feedback", ["Content ratings", "Periodic surveys"]]] },
 
-    { id: "nebula", org: "Media.Net", mark: "M", color: "#ff6a13", year: "2022", kind: "Product case", theme: "Future tech",
+    { id: "nebula", org: "Media.Net", mark: "M", color: "#ff6a13", logo: "https://www.google.com/s2/favicons?sz=128&domain=media.net", year: "2022", kind: "Product case", theme: "Future tech",
       title: "Nebula: a companion app for space tourists in 2050",
       one: "Design an app that acquires and engages users on a space-tourism flight, and size the market.",
       tldr: "An AR view that acts as a tour guide through the window is the highest-value feature: it drives engagement for tourists, a paid scientific mode for researchers, and word of mouth through tour operators. I sized the 2050 opportunity at about $400M.",
@@ -330,7 +333,7 @@
       revenue: [["App access as a virtual tour guide", 367.2], ["Scientific mode for researchers", 27.6], ["E-postcards", 9.0]],
       revenueNote: "A hypothetical 2050 market model, built from Virgin Galactic crew trends, historical human spaceflights per decade, and what tourists pay guides on Earth today." },
 
-    { id: "telamed", org: "ISB Tel-A-Med", mark: "ISB", color: "#8a1538", year: "2022", kind: "Case competition", theme: "Healthcare",
+    { id: "telamed", org: "ISB Tel-A-Med", mark: "ISB", color: "#8a1538", logo: "https://www.google.com/s2/favicons?sz=128&domain=isb.edu", year: "2022", kind: "Case competition", theme: "Healthcare",
       title: "Virtual care, telehealth or telemedicine?",
       one: "Team MythBusters, IIM Calcutta. National finalist (1 of 11) and campus winner among 300+ teams.",
       tldr: "Accessibility and availability of care need the whole spectrum, but the focus should be telehealth: it covers both medical and non-medical services. Its growth will hold if consumer worries about technology security are addressed.",
@@ -343,7 +346,12 @@
   // ---- render ----
   var THEMES = ["All"].concat(CASES.map(function (c) { return c.theme; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
   var chips = document.getElementById("chips"), index = document.getElementById("index"), toc = document.getElementById("toc"), main = document.getElementById("cases");
-  function badge(c) { return '<span class="badge" style="background:' + c.color + '" aria-hidden="true">' + esc(c.mark) + "</span>"; }
+  // the company's logo on a white tile; if it fails to load, fall back to a monogram in the company's colour
+  window.bFail = function (img) { var b = img.parentNode; b.classList.remove("logo"); b.style.background = b.getAttribute("data-c"); b.textContent = b.getAttribute("data-m"); };
+  function badge(c) {
+    return '<span class="badge logo" data-m="' + esc(c.mark) + '" data-c="' + c.color + '" aria-hidden="true"><img src="' + esc(c.logo) +
+      '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="bFail(this)"></span>';
+  }
   function list(a) { return '<ul class="dash">' + a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
   function h3(t) { return "<h3>" + esc(t) + "</h3>"; }
 

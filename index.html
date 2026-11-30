@@ -260,6 +260,10 @@
   /* company badges */
   .obadge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 5px; color: #fff; font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 11px; line-height: 1; vertical-align: middle; margin-right: 7px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
   .obadge.sm { min-width: 18px; height: 18px; font-size: 9.5px; border-radius: 4px; padding: 0 4px; margin-right: 6px; }
+  .obadge.logo { background: #fff; padding: 2px; width: 22px; min-width: 0; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .1); overflow: hidden; }
+  .obadge.logo img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 3px; }
+  .obadge.logo.sm { width: 18px; padding: 1px; }
+  .obadge.logo.lg { width: 38px; padding: 4px; }
   .obadge.lg { display: grid; width: fit-content; min-width: 38px; height: 38px; font-size: 14px; border-radius: 9px; margin: 0 0 10px; }
   .orgs { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; }
   .orgs span.o { display: inline-flex; align-items: center; font-size: 13.5px; padding: 4px 10px 4px 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
@@ -781,16 +785,31 @@
   var current = null;
   var KIND = { product: "Product", engineering: "Engineering", education: "Education", opensource: "Open source" };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  // company badges: a monogram in the organisation's colour (no third-party logo files)
+  // company badges: the organisation's logo on a white tile, loaded from its public favicon or Wikipedia logo.
+  // If a logo fails to load, the badge falls back to a monogram in the organisation's colour.
+  var FAV = "https://www.google.com/s2/favicons?sz=128&domain=", WIKI = "https://upload.wikimedia.org/wikipedia/en/";
   var ORGS = [
-    ["ThoughtSpot", "TS", "#1a1f36"], ["Paytm", "P", "#00baf2"], ["VMware", "vm", "#5f6b73"], ["Philips", "Ph", "#0b5ed7"],
-    ["Calcutta", "IIMC", "#7a1f2b"], ["Manipal", "MIT", "#e87722"], ["IIT Bombay", "IITB", "#1f3b73"], ["GeeksforGeeks", "GfG", "#2f8d46"],
-    ["Oracle", "O", "#c74634"], ["Open source", "</>", "#24292f"], ["Jawahar", "JVM", "#4a5d23"]
+    ["ThoughtSpot", "TS", "#1a1f36", FAV + "thoughtspot.com"], ["Paytm", "P", "#00baf2", FAV + "paytm.com"],
+    ["VMware", "vm", "#5f6b73", FAV + "vmware.com"], ["Philips", "Ph", "#0b5ed7", FAV + "philips.com"],
+    ["Calcutta", "IIMC", "#7a1f2b", WIKI + "thumb/3/3f/IIM_Calcutta_Logo.svg/120px-IIM_Calcutta_Logo.svg.png"],
+    ["Manipal", "MIT", "#e87722", WIKI + "b/be/Manipal_Tech_new_logo.png"],
+    ["IIT Bombay", "IITB", "#1f3b73", WIKI + "thumb/1/1d/Indian_Institute_of_Technology_Bombay_Logo.svg/120px-Indian_Institute_of_Technology_Bombay_Logo.svg.png"],
+    ["GeeksforGeeks", "GfG", "#2f8d46", FAV + "geeksforgeeks.org"], ["Oracle", "O", "#c74634", FAV + "oracle.com"],
+    ["Open source", "</>", "#24292f", "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg"],
+    ["Jawahar", "JVM", "#4a5d23", WIKI + "8/82/Jawahar_Navodaya_Vidyalaya_logo.png"]
   ];
+  // swap a broken logo for its monogram
+  window.obFail = function (img) {
+    var b = img.parentNode; b.classList.remove("logo"); b.style.background = b.getAttribute("data-c"); b.textContent = b.getAttribute("data-m");
+  };
+  function logoBadge(mark, color, logo, size, title) {
+    return '<span class="obadge logo' + (size ? " " + size : "") + '" data-m="' + esc(mark) + '" data-c="' + color + '"' + (title ? ' title="' + esc(title) + '"' : "") +
+      ' aria-hidden="true"><img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="obFail(this)"></span>';
+  }
   function orgOf(name) { for (var i = 0; i < ORGS.length; i++) if (String(name).indexOf(ORGS[i][0]) >= 0) return ORGS[i]; return null; }
   function orgBadge(name, size) {
     var o = orgOf(name); if (!o) return "";
-    return '<span class="obadge' + (size ? " " + size : "") + '" style="background:' + o[2] + '" title="' + esc(name) + '" aria-hidden="true">' + esc(o[1]) + "</span>";
+    return logoBadge(o[1], o[2], o[3], size, name);
   }
   var graphApi = null;
   // shared by the timeline detail and the graph detail; wording comes straight from ITEMS
@@ -1035,6 +1054,7 @@
       for (var k in attrs) n.setAttribute(k, attrs[k]);
       (parent || gs).appendChild(n); return n;
     }
+    mk("circle", { r: 11 }, mk("clipPath", { id: "gclip" }, mk("defs", {})));
     var N = [], E = [], byN = {}, adj = {};
     function add(n) { N.push(n); byN[n.id] = n; adj[n.id] = []; return n; }
     function link(a, b, type, len) { E.push({ a: a, b: b, type: type, len: len }); adj[a].push(b); adj[b].push(a); }
@@ -1083,8 +1103,15 @@
       if (n.type === "stage") {
         var og = orgOf(n.item.org);
         if (og) {
-          mk("circle", { class: "gmark", r: 14, fill: og[2] }, inner);
-          mk("text", { class: "gmarkt", y: 3.5, "text-anchor": "middle" }, inner).textContent = og[1];
+          var gm = mk("circle", { class: "gmark", r: 14, fill: "#fff", stroke: "rgba(16,24,40,.12)" }, inner);
+          var gi = mk("image", { class: "gmark", x: -10, y: -10, width: 20, height: 20, "clip-path": "url(#gclip)", preserveAspectRatio: "xMidYMid meet" }, inner);
+          gi.setAttribute("href", og[3]);
+          (function (gm, gi, og, inner) {
+            gi.addEventListener("error", function () {
+              gi.remove(); gm.setAttribute("fill", og[2]); gm.removeAttribute("stroke");
+              mk("text", { class: "gmarkt", y: 3.5, "text-anchor": "middle" }, inner).textContent = og[1];
+            });
+          })(gm, gi, og, inner);
         } else mk("circle", { class: "core", r: 6 }, inner);
         mk("text", { class: "glab", y: n.r + 20, "text-anchor": "middle" }, inner).textContent = n.label;
       }
@@ -1306,11 +1333,11 @@
   [["ThoughtSpot", "ThoughtSpot"], ["Paytm", "Paytm"], ["VMware", "VMware"], ["Philips", "Philips"], ["IIM Calcutta", "IIM Calcutta"], ["Manipal", "Manipal Institute of Technology"], ["IIT Bombay", "IIT Bombay"], ["GeeksforGeeks", "GeeksforGeeks"]].forEach(function (o) {
     var s = document.createElement("span"); s.className = "o"; s.innerHTML = orgBadge(o[0], "sm") + esc(o[1]); orgsEl.appendChild(s);
   });
-  var MORE = [["payglocal", "PG", "#0b5fff", "PayGlocal · 2024", "Link-based payments for small merchants"], ["paytm-agents", "P", "#00baf2", "Paytm · 2022", "Keeping field sales agents productive"], ["wati-uber", "W", "#25a36f", "WATI · 2024", "An operations cockpit for Uber's city GMs"], ["zomato", "Z", "#e23744", "Zomato · 2022", "Making the wait between order and delivery count"], ["buildd", "B", "#6c4cf5", "Buildd · 2024", "Teardown: Buildd against Duolingo, Memrise and Brilliant"], ["nebula", "M", "#ff6a13", "Media.Net · 2022", "Nebula: a companion app for space tourists in 2050"], ["telamed", "ISB", "#8a1538", "ISB Tel-A-Med · 2022", "Virtual care, telehealth or telemedicine?"]];
+  var MORE = [["payglocal", "PG", "#0b5fff", "PayGlocal · 2024", "Link-based payments for small merchants", FAV + "payglocal.in"], ["paytm-agents", "P", "#00baf2", "Paytm · 2022", "Keeping field sales agents productive", FAV + "paytm.com"], ["wati-uber", "W", "#25a36f", "WATI · 2024", "An operations cockpit for Uber's city GMs", FAV + "wati.io"], ["zomato", "Z", "#e23744", "Zomato · 2022", "Making the wait between order and delivery count", FAV + "zomato.com"], ["buildd", "B", "#6c4cf5", "Buildd · 2024", "Teardown: Buildd against Duolingo, Memrise and Brilliant", FAV + "buildd.co"], ["nebula", "M", "#ff6a13", "Media.Net · 2022", "Nebula: a companion app for space tourists in 2050", FAV + "media.net"], ["telamed", "ISB", "#8a1538", "ISB Tel-A-Med · 2022", "Virtual care, telehealth or telemedicine?", FAV + "isb.edu"]];
   var moreEl = document.getElementById("morecs");
   MORE.forEach(function (m) {
     var a = document.createElement("a"); a.className = "mcard"; a.href = "case-studies.html#" + m[0];
-    a.innerHTML = '<small><span class="obadge sm" style="background:' + m[2] + '" aria-hidden="true">' + esc(m[1]) + "</span>" + esc(m[3]) + "</small><b>" + esc(m[4]) + "</b>";
+    a.innerHTML = "<small>" + logoBadge(m[1], m[2], m[5], "sm") + esc(m[3]) + "</small><b>" + esc(m[4]) + "</b>";
     moreEl.appendChild(a);
   });
 
