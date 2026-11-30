@@ -168,6 +168,13 @@
   .area ul { margin: 10px 0 12px; padding-left: 18px; font-size: 15px; }
   .area li { margin: 5px 0; }
   .arealink { margin-top: auto; align-self: flex-start; background: none; border: 0; padding: 0; color: var(--navy); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .crew { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px; }
+  .crew h3 { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .crewgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 22px; margin-top: 12px; }
+  .crewgrid small { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--teal); text-transform: uppercase; letter-spacing: .04em; }
+  .crewgrid b { display: block; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1.1; color: var(--navy); }
+  .crewgrid span { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  @media (max-width: 720px) { .crewgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .tarea { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--teal); margin-top: 3px; }
   .panel > .tarea { margin: 18px 0 0; }
   @media (max-width: 720px) { .areas { grid-template-columns: minmax(0, 1fr); } }
@@ -501,6 +508,15 @@
       </ul>
       <button class="arealink" data-case="agent">Read the agent case →</button>
     </article>
+  </div>
+  <div class="crew" aria-label="Who I build with">
+    <h3>Who I build with, day to day</h3>
+    <div class="crewgrid">
+      <div><small>Engineering</small><b>20+</b><span>engineers, with 2 engineering managers, 2 directors of engineering and a VP</span></div>
+      <div><small>Product</small><b>4</b><span>fellow PMs, with 2 product directors and the SVP of Product</span></div>
+      <div><small>Go to market</small><b>30+</b><span>account managers, plus 2 product marketing managers</span></div>
+      <div><small>Reliability</small><b>30+</b><span>site reliability engineers who run the platform</span></div>
+    </div>
   </div>
 </section>
 
@@ -1500,7 +1516,7 @@
   }
 
   // ---------- reveal sections as they scroll in ----------
-  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, section > .osstats, section > .oss, section > .morecs, section > .areas, section > .ossnote, footer > *");
+  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, section > .osstats, section > .oss, section > .morecs, section > .areas, section > .crew, section > .ossnote, footer > *");
   revealEls.forEach(function (n) { n.classList.add("reveal"); });
   if ("IntersectionObserver" in window) {
     var rio = new IntersectionObserver(function (ents) {
