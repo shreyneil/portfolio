@@ -159,6 +159,18 @@
   .impact b { display: block; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 36px; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
   .impact span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12px; line-height: 1.35; color: var(--muted); }
   @media (max-width: 720px) { .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } .impact b { font-size: 30px; } }
+  .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .area { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 6px; padding: 18px 20px 16px; display: flex; flex-direction: column; }
+  .area.ai { border-top-color: var(--signal); }
+  .area small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .area h3 { font-family: var(--display); font-stretch: 85%; font-weight: 800; font-size: 22px; margin: 4px 0 6px; }
+  .area > p { color: var(--muted); font-size: 15px; }
+  .area ul { margin: 10px 0 12px; padding-left: 18px; font-size: 15px; }
+  .area li { margin: 5px 0; }
+  .arealink { margin-top: auto; align-self: flex-start; background: none; border: 0; padding: 0; color: var(--navy); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .tarea { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--teal); margin-top: 3px; }
+  .panel > .tarea { margin: 18px 0 0; }
+  @media (max-width: 720px) { .areas { grid-template-columns: minmax(0, 1fr); } }
   .osstats { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin-top: 20px; }
   .osstats > div b { display: block; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 44px; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
   .osstats > div span { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
@@ -378,6 +390,11 @@
     .vz-use .vz-bar { animation: use-bar 7s infinite backwards; animation-delay: calc(var(--k) * .12s); }
     .vz-use .vz-trend { animation: use-line 7s infinite; }
     .vz-use .vz-kpi { animation: vz-in 7s infinite backwards; animation-delay: calc(.8s + var(--k) * .35s); }
+    .vz-price .vz-packet { animation: ag-pk 6s infinite; animation-delay: calc(var(--k) * .25s); }
+    .vz-price .vz-core { animation: ag-core 6s infinite; }
+    .vz-price .vz-bar { animation: use-bar 6s infinite backwards; animation-delay: calc(1.4s + var(--k) * .12s); }
+    .vz-price .vz-trend { animation: use-line 6s infinite; animation-delay: 1.4s; }
+    .vz-price .vz-kpi { animation: vz-in 6s infinite backwards; animation-delay: calc(2s + var(--k) * .35s); }
     .vz-bin .vz-mover { animation: bin-move 8s ease-in-out infinite; }
     .vz-bin .vz-lid { animation: bin-lid 8s ease-in-out infinite; }
     .vz-bin .vz-ghost { animation: bin-ghost 8s infinite; }
@@ -419,12 +436,13 @@
   <h1>Engineer turned product manager, building the <em>platform layer</em> for data and AI products.</h1>
   <p class="lede">Two and a half years as an engineer at Philips, an MBA at IIM Calcutta, then three years in product at Paytm and ThoughtSpot. I now own CI/CD and version control for an embedded analytics platform.</p>
   <div class="impact" aria-label="Impact at a glance">
+    <div><b>450</b><span>customers on Collections, up from 23</span></div>
+    <div><b>120+</b><span>customers on Object IDs for CI/CD</span></div>
     <div><b>900+</b><span>customers on the usage data models I shipped</span></div>
-    <div><b>100+</b><span>customer clusters adopted Object IDs</span></div>
-    <div><b>150M+</b><span>bill messages parsed at Paytm in 5 months</span></div>
-    <div><b>19 mo</b><span>from Product Manager 2 to Senior PM</span></div>
+    <div><b>400+</b><span>accounts reconciled every week by an AI agent</span></div>
   </div>
   <div class="links">
+    <a href="#areas">What I own</a>
     <a href="#work">Case studies</a>
     <a href="#journey">Journey</a>
     <a href="#network">Graph</a>
@@ -437,9 +455,58 @@
   <div class="orgs" id="orgs" aria-label="Where I have worked and studied"></div>
 </header>
 
+<section id="areas">
+  <h2>What I own at ThoughtSpot</h2>
+  <p class="sub">Four areas: the core platform, the embedded product, the numbers the business runs on, and the AI products built on top.</p>
+  <div class="areas">
+    <article class="area">
+      <small>ThoughtSpot Analytics · core platform</small>
+      <h3>Platform governance</h3>
+      <p>The layer that keeps analytics content organised and recoverable.</p>
+      <ul>
+        <li><b>Collections</b> (folders for content): grew from 23 to 450 customers</li>
+        <li><b>Recycle Bin</b>: built from zero to one across 3 engineering teams</li>
+      </ul>
+      <button class="arealink" data-case="rb">Read the Recycle Bin case →</button>
+    </article>
+    <article class="area">
+      <small>ThoughtSpot Embedded</small>
+      <h3>CI/CD and version control</h3>
+      <p>Moving analytics content from development to production the way teams move code.</p>
+      <ul>
+        <li>Shipped <b>deploy-forward</b> version control: commit, promote and deploy APIs, where competitors offer commit-forward Git APIs</li>
+        <li><b>Object IDs</b> adopted by 120+ customers for CI/CD</li>
+        <li>Fixed deployment failures for 150+ embedded customers</li>
+      </ul>
+      <button class="arealink" data-case="vcs">Read the version control case →</button>
+    </article>
+    <article class="area">
+      <small>Usage, metrics and pricing</small>
+      <h3>The numbers the business runs on</h3>
+      <p>Usage intelligence for customers, and pricing intelligence for the company.</p>
+      <ul>
+        <li><b>5 usage data models</b> in 12 months, used across 900+ customers</li>
+        <li><b>Pricing calculator</b> used regularly by leadership and the 20-person deals team, and open to every employee</li>
+        <li><b>Quarterly pricing trends</b> from Salesforce order forms (upsell and cross-sell), on a Liveboard shared with 900+ employees</li>
+      </ul>
+      <button class="arealink" data-case="pricing">Read the pricing case →</button>
+    </article>
+    <article class="area ai">
+      <small>AI products</small>
+      <h3>Agents and AI observability</h3>
+      <p>AI that does real operational work, and the visibility to run AI products.</p>
+      <ul>
+        <li>An <b>agent workflow</b> that reconciles 400+ accounts every week and checks its own work</li>
+        <li><b>Usage observability</b> extended to the Spotter AI agent and Analyst Studio for 800+ customers</li>
+      </ul>
+      <button class="arealink" data-case="agent">Read the agent case →</button>
+    </article>
+  </div>
+</section>
+
 <section id="work">
   <h2>Case studies</h2>
-  <p class="sub">Five pieces of real work. Each reads as a pipeline: the problem, the decision I made, and what changed.</p>
+  <p class="sub">Six pieces of real work, grouped by area. Each reads as a pipeline: the problem, the decision I made, and what changed.</p>
   <div class="cs">
     <div class="tabs" id="tabs" role="tablist" aria-label="Case studies"></div>
     <div class="panel" id="panel" role="tabpanel"></div>
@@ -617,22 +684,22 @@
     { id: "ts1", type: "stage", kind: "product", level: 6, short: "ThoughtSpot", start: 2025.0, end: 2026.6, when: "Jan 2025 to Aug 2026",
       title: "Product Manager 2", org: "ThoughtSpot",
       body: "Owned product analytics and usage intelligence for the platform: the data models and dashboards customers use to see adoption, consumption, and performance.",
-      nums: [["900+", "customers"], ["55%", "more active users of Collections in a quarter"], ["5+", "admin observability dashboards"], ["800+", "customers on Spotter and Analyst Studio observability"], ["5+", "VPT connections for enterprise customers"]] },
+      nums: [["900+", "customers"], ["23 → 450", "customers on Collections"], ["55%", "more active users of Collections in a quarter"], ["5+", "admin observability dashboards"], ["800+", "customers on Spotter and Analyst Studio observability"], ["5+", "VPT connections for enterprise customers"]] },
     { id: "models", type: "spike", kind: "product", on: "ts1", t: 2025.95, when: "2025",
       title: "Five usage data models shipped in 12 months", org: "ThoughtSpot",
       body: "A complete usage-intelligence layer built inside the product, later extended to the AI agent and notebook products.",
       nums: [["5", "data models"], ["12", "months"]] },
     { id: "ts2", type: "stage", kind: "product", level: 7, start: 2026.6, end: NOW, when: "Aug 2026 to now",
       title: "Senior Product Manager", org: "ThoughtSpot",
-      body: "Own CI/CD and version control for the Embedded business, plus object lifecycle and data pipelines in the core platform.",
-      nums: [["100+", "customer clusters on Object IDs"], ["150+", "embedded customers with deployment failures fixed"], ["3", "teams building Recycle Bin"], ["400+", "accounts reconciled weekly by an agent"], ["6", "pricing pipelines consolidated"]] },
+      body: "Own CI/CD and version control for ThoughtSpot Embedded, and the governance layer of the core platform: Collections and Recycle Bin. Also built the pricing calculator and quarterly pricing trends the company uses.",
+      nums: [["120+", "customers on Object IDs"], ["150+", "embedded customers with deployment failures fixed"], ["3", "teams building Recycle Bin"], ["400+", "accounts reconciled weekly by an agent"], ["6", "pricing pipelines consolidated"]] },
     { id: "promo2", type: "spike", kind: "product", on: "ts2", t: 2026.62, when: "Aug 2026",
       title: "Promoted to Senior Product Manager in 19 months", org: "ThoughtSpot",
       body: "From Product Manager 2 to Senior Product Manager in under two years.",
       nums: [["19", "months"]] },
     { id: "beta", type: "spike", kind: "product", on: "ts2", t: 2026.86, when: "Late 2026",
-      title: "New version control APIs reach customer beta", org: "ThoughtSpot",
-      body: "Git-based deployment for analytics content, built on Object IDs, in the hands of beta customers.",
+      title: "Deploy-forward version control APIs shipped", org: "ThoughtSpot",
+      body: "Git-based deployment for analytics content, built on Object IDs: commit, promote, deploy. Competitors offer commit-forward Git APIs.",
       nums: [] }
   ];
   ITEMS.forEach(function (it) { it.t0 = it.type === "spike" ? it.t : it.start; });
@@ -934,31 +1001,36 @@
 
   // ---------- case studies ----------
   var CASES = [
-    { where: "ThoughtSpot · 2026 to now", title: "Version control and CI/CD for embedded analytics",
+    { id: "vcs", area: "Embedded CI/CD", where: "ThoughtSpot · 2026 to now", title: "Version control and CI/CD for embedded analytics",
       one: "Letting customers move dashboards from development to production the way they move code.",
       problem: "Embedded customers run separate development, staging, and production environments. Content was promoted by hand, and each environment gave the same object a different system ID, so promotions created duplicates and environments drifted apart.",
-      decision: ["Made a customer-defined Object ID the single source of truth, with no fallback to system IDs.", "Shaped the new Git APIs around four verbs: configure, commit, promote, deploy.", "Ran a small customer beta before widening scope, and planned the migration off the older APIs."],
-      result: ["Object IDs adopted on <span class='n'>100+</span> customer clusters.", "New version control APIs in customer beta.", "Fixed deployment failures for <span class='n'>150+</span> embedded customers."] },
-    { where: "ThoughtSpot · 2025 to 2026", title: "Usage intelligence inside the product",
+      decision: ["Made a customer-defined Object ID the single source of truth, with no fallback to system IDs.", "Chose deploy-forward version control, where content moves through commit, promote and deploy, over the commit-forward Git APIs competitors offer.", "Shaped the new Git APIs around four verbs: configure, commit, promote, deploy.", "Ran a small customer beta before widening scope, and planned the migration off the older APIs."],
+      result: ["Object IDs adopted by <span class='n'>120+</span> customers for CI/CD.", "Deploy-forward version control APIs shipped.", "Fixed deployment failures for <span class='n'>150+</span> embedded customers."] },
+    { id: "usage", area: "Metrics", where: "ThoughtSpot · 2025 to 2026", title: "Usage intelligence inside the product",
       one: "A live answer to: is this platform being used, by whom, and at what cost?",
       problem: "Customer teams were learning about low adoption at renewal time, not before. Usage, consumption, and query performance lived in spreadsheets and support tickets.",
       decision: ["Built the answer natively, as data models inside the product, not as a separate reporting tool.", "Defined one metrics charter so every team counted engagement the same way.", "Extended the same models to the AI agent and notebook products."],
       result: ["Five system data models in 12 months, used across <span class='n'>900+</span> customers.", "<span class='n'>5+</span> admin dashboards for self-serve usage and licence reporting.", "A data archival policy that cut production warehouse compute cost by about <span class='n'>25%</span>."] },
-    { where: "ThoughtSpot · 2026", title: "Recycle Bin, from zero to one",
+    { id: "rb", area: "Platform governance", where: "ThoughtSpot · 2026", title: "Recycle Bin, from zero to one",
       one: "Self-service recovery for deleted analytics content.",
       problem: "Deleting a dashboard or data model was permanent. Getting it back meant a support escalation and engineering time, and sometimes it could not be recovered.",
       decision: ["Only saved objects go to the bin; unwanted edits are a versioning problem, not a delete problem.", "Phase one restores published objects; drafts and dependent objects come later.", "Released behind a feature flag so rollout could be staged."],
-      result: ["Specified and built across <span class='n'>3</span> engineering teams.", "Phase one in staged rollout.", "Projected to remove a large share of content-loss escalations."] },
-    { where: "ThoughtSpot · 2026", title: "An agent workflow that reconciles customer accounts",
+      result: ["Specified and built across <span class='n'>3</span> engineering teams.", "Phase one in staged rollout.", "Projected <span class='n'>40%</span> fewer content-loss escalations and <span class='n'>200</span> engineering hours saved a quarter."] },
+    { id: "agent", area: "AI products", where: "ThoughtSpot · 2026", title: "An agent workflow that reconciles customer accounts",
       one: "Replacing a weekly manual spreadsheet update with an AI agent that checks its own work.",
       problem: "Tracking an AI product rollout meant matching accounts across Salesforce, an eligibility list, and product usage data every week, by hand.",
       decision: ["Designed each run as read, plan, apply in batches, then verify.", "The agent writes only when its three sources reconcile.", "Matches on account ID first; ambiguous names are skipped and listed for a person to review.", "New accounts wait for human approval."],
       result: ["<span class='n'>400+</span> accounts reconciled every week.", "Each run reports what it changed and what it skipped."] },
-    { where: "Paytm · 2023 to 2024", title: "Bill parsing at consumer scale",
+    { id: "paytm", area: "Consumer payments", where: "Paytm · 2023 to 2024", title: "Bill parsing at consumer scale",
       one: "Co-owning the bill-payments category: ₹21.3B GMV and 10.3M monthly transactions.",
       problem: "Bill messages from 84 billers arrive in thousands of formats, across electricity, recharges, and other categories. Reading them reliably is the base for everything the category does next.",
       decision: ["Expanded the ML parser with <span class='n'>55K+</span> templates covering 84 billers.", "Built both real-time and warehouse pipelines for SMS parsing across 4 categories."],
-      result: ["<span class='n'>150M+</span> messages parsed in 5 months.", "Category growth of <span class='n'>5%</span>.", "Top performer among 10+ product managers in the department."] }
+      result: ["<span class='n'>150M+</span> messages parsed in 5 months.", "Category growth of <span class='n'>5%</span>.", "Top performer among 10+ product managers in the department."] },
+    { id: "pricing", area: "Pricing", where: "ThoughtSpot · 2026", title: "Pricing intelligence for deals and leadership",
+      one: "A pricing calculator for the deals team, and a quarterly read on pricing trends for the whole company.",
+      problem: "Pricing data lived in Salesforce order forms and across six separate pricing pipelines. The deals team and leadership needed answers on pricing quickly, and a regular view of how upsell and cross-sell pricing was trending.",
+      decision: ["Built a pricing calculator for the deals team and opened it to every employee.", "Consolidated six pricing pipelines and modelled pricing from Salesforce order forms, split by upsell and cross-sell.", "Published the trends every quarter as a ThoughtSpot Liveboard, so the company reads its pricing in its own product."],
+      result: ["Calculator used regularly by leadership and the <span class='n'>20</span>-person deals team.", "Quarterly pricing trends shared company-wide with <span class='n'>900+</span> employees.", "<span class='n'>6</span> pricing pipelines consolidated."] }
   ];
   var tabs = document.getElementById("tabs"), panel = document.getElementById("panel");
   function li(a) { return "<ul>" + a.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>"; }
@@ -1036,8 +1108,32 @@
       }).join("") +
       '<path class="vz-flow" d="M462 90 L494 90"/>' +
       '<g class="vz-result"><rect x="500" y="56" width="124" height="70" rx="8"/><text class="t" x="512" y="78">Bill reminder</text><text x="512" y="98">₹1,240 due</text><text x="512" y="114">on 15 Jun</text></g>' +
+    "</svg>",
+
+    // 5. pricing: order forms flow into one pricing model, which feeds a quarterly Liveboard and the calculator
+    '<svg class="viz vz-price" viewBox="0 0 640 180" role="img" aria-label="Salesforce order forms for upsell and cross-sell feed one pricing model, which updates a quarterly pricing Liveboard and the deals calculator.">' +
+      ["Order forms", "Upsell", "Cross-sell"].map(function (n, i) {
+        var y = 26 + i * 50;
+        return '<rect class="vz-src" x="24" y="' + y + '" width="120" height="30" rx="15"/><text class="vz-srct" x="84" y="' + (y + 19) + '" text-anchor="middle">' + n + "</text>" +
+          '<line class="vz-wire" x1="144" y1="' + (y + 15) + '" x2="226" y2="90"/>' +
+          '<circle class="vz-packet" style="--dx:82px;--dy:' + (90 - y - 15) + "px;--k:" + i + '" cx="144" cy="' + (y + 15) + '" r="5"/>';
+      }).join("") +
+      '<text class="vz-lab" x="24" y="174">SALESFORCE</text>' +
+      '<circle class="vz-core" cx="262" cy="90" r="36"/><text class="vz-coret" x="262" y="86" text-anchor="middle">Pricing</text><text class="vz-coret" x="262" y="101" text-anchor="middle">model</text>' +
+      '<line class="vz-wire" x1="298" y1="80" x2="352" y2="58"/><line class="vz-wire" x1="298" y1="102" x2="352" y2="138"/>' +
+      '<rect class="vz-box" x="352" y="14" width="264" height="100" rx="8"/><text class="vz-lab" x="364" y="32">LIVEBOARD · EVERY QUARTER</text>' +
+      [0, 1, 2, 3].map(function (i) { var h = [26, 34, 30, 46][i]; return '<rect class="vz-bar" style="--k:' + i + '" x="' + (372 + i * 30) + '" y="' + (104 - h) + '" width="18" height="' + h + '"/>'; }).join("") +
+      '<text class="vz-lab" x="372" y="110" style="font-size:8.5px">Q1   Q2   Q3   Q4</text>' +
+      '<path class="vz-trend" d="M500 96 L524 84 L548 88 L572 66 L600 52"/>' +
+      '<g class="vz-kpi" style="--k:0"><rect x="352" y="124" width="150" height="40" rx="6"/><text x="362" y="140">Deals calculator</text><text class="up" x="362" y="155">leadership + deals team</text></g>' +
+      '<g class="vz-kpi" style="--k:1"><rect x="512" y="124" width="104" height="40" rx="6"/><text x="522" y="140">Shared with</text><text class="up" x="522" y="155">900+ employees</text></g>' +
     "</svg>"
   ];
+  // show the work grouped by area: platform, embedded, metrics and pricing, AI, then Paytm
+  (function () {
+    var ORD = ["rb", "vcs", "usage", "pricing", "agent", "paytm"], idx = ORD.map(function (id) { for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return i; });
+    CASES = idx.map(function (i) { return CASES[i]; }); VIZ = idx.map(function (i) { return VIZ[i]; });
+  })();
   var vizIO = "IntersectionObserver" in window ? new IntersectionObserver(function (ents) {
     ents.forEach(function (en) { en.target.classList.toggle("play", en.isIntersecting); });
   }, { threshold: 0.2 }) : null;
@@ -1045,7 +1141,7 @@
   function showCase(i) {
     var c = CASES[i];
     tabs.querySelectorAll(".tab").forEach(function (t, j) { t.setAttribute("aria-selected", j === i ? "true" : "false"); t.tabIndex = j === i ? 0 : -1; });
-    panel.innerHTML = (VIZ[i] ? '<div class="vizwrap">' + VIZ[i] + "</div>" : "") + "<h3>" + esc(c.title) + '</h3><p class="one">' + esc(c.one) + '</p><div class="pipe">' +
+    panel.innerHTML = (VIZ[i] ? '<div class="vizwrap">' + VIZ[i] + "</div>" : "") + '<span class="tarea">' + esc(c.area) + "</span><h3>" + esc(c.title) + '</h3><p class="one">' + esc(c.one) + '</p><div class="pipe">' +
       '<div class="stg"><h4>Problem</h4><p>' + esc(c.problem) + "</p></div>" +
       '<div class="stg"><h4>Decision</h4>' + li(c.decision) + "</div>" +
       '<div class="stg res"><h4>Result</h4>' + li(c.result) + "</div></div>";
@@ -1054,7 +1150,7 @@
   }
   CASES.forEach(function (c, i) {
     var b = document.createElement("button"); b.className = "tab"; b.setAttribute("role", "tab"); b.id = "tab-" + i;
-    b.innerHTML = "<small>" + orgBadge(c.where, "sm") + esc(c.where) + "</small><b>" + esc(c.title) + "</b>";
+    b.innerHTML = "<small>" + orgBadge(c.where, "sm") + esc(c.where) + '</small><span class="tarea">' + esc(c.area) + "</span><b>" + esc(c.title) + "</b>";
     b.addEventListener("click", function () { showCase(i); });
     b.addEventListener("keydown", function (e) {
       var n = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : (e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0);
@@ -1067,7 +1163,7 @@
   // ---------- career graph ----------
   // Stages sit on a climbing staircase; everything else is pulled toward the stage it
   // belongs to by a spring and pushed off its neighbours, so the layout settles itself.
-  var CASE_STAGE = ["ts2", "ts1", "ts2", "ts2", "paytm"];
+  var CASE_STAGE = ["ts2", "ts2", "ts1", "ts2", "ts2", "paytm"];
   (function () {
     var gs = document.getElementById("graph"), gdetail = document.getElementById("gdetail");
     if (!gs) return;
@@ -1404,7 +1500,7 @@
   }
 
   // ---------- reveal sections as they scroll in ----------
-  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, section > .osstats, section > .oss, section > .morecs, section > .ossnote, footer > *");
+  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, section > .osstats, section > .oss, section > .morecs, section > .areas, section > .ossnote, footer > *");
   revealEls.forEach(function (n) { n.classList.add("reveal"); });
   if ("IntersectionObserver" in window) {
     var rio = new IntersectionObserver(function (ents) {
@@ -1417,6 +1513,12 @@
     revealEls.forEach(function (n) { rio.observe(n); });
   } else revealEls.forEach(function (n) { n.classList.add("in"); });
 
+  document.querySelectorAll(".arealink").forEach(function (a) {
+    a.addEventListener("click", function () {
+      for (var i = 0; i < CASES.length; i++) if (CASES[i].id === a.getAttribute("data-case")) { showCase(i); break; }
+      document.getElementById("work").scrollIntoView({ behavior: reduceM ? "auto" : "smooth" });
+    });
+  });
   showCase(0);
   select("ts2");
 })();
