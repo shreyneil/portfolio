@@ -80,6 +80,8 @@
   .tldr { margin-top: 16px; padding: 14px 16px; border-left: 4px solid var(--signal); background: var(--signal-soft); border-radius: 0 6px 6px 0; }
   .tldr span { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--signal); font-weight: 600; }
   .tldr p { margin-top: 4px; }
+  .golink { display: inline-block; margin-top: 14px; padding: 8px 14px; border: 1px solid var(--signal); border-radius: 6px; color: var(--signal); font-weight: 600; text-decoration: none; }
+  .golink:hover { background: var(--signal-soft); }
   article h3 { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-top: 30px; display: flex; align-items: center; gap: 10px; }
   article h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   article p.t, article li { font-size: 16px; }
@@ -169,8 +171,8 @@
 <header>
   <a class="back" href="./">← Back to the portfolio</a>
   <p class="eyebrow">SHREYASH SHARMA · PRODUCT CASE STUDIES</p>
-  <h1>How I think about <em>product problems</em>, across seven very different ones.</h1>
-  <p class="lede">Case work from product interviews and competitions: fintech, field sales, mobility operations, food delivery, edtech, healthcare, and one set in 2050. Each one goes from the user and the problem to options, a prioritised decision, and how I'd measure it.</p>
+  <h1>How I think about <em>product problems</em>, across eight very different ones.</h1>
+  <p class="lede">Case work from product interviews and competitions: fintech, hiring marketplaces, field sales, mobility operations, food delivery, edtech, healthcare, and one set in 2050. Each one goes from the user and the problem to options, a prioritised decision, and how I'd measure it.</p>
   <div class="chips" id="chips" role="group" aria-label="Filter case studies"></div>
   <div class="index" id="index"></div>
 </header>
@@ -195,6 +197,13 @@
 
   // Each case is data; render() turns whichever sections a case has into the page.
   var CASES = [
+    { id: "turing-jobs", org: "Turing", mark: "T", color: "#1b4dff", logo: "https://www.google.com/s2/favicons?sz=128&domain=turing.com", year: "2026", kind: "Take-home case", theme: "Marketplace",
+      title: "Showing every expert their match on Turing's jobs page",
+      one: "Turing's jobs page lists 307 roles, and an expert has no way to tell which ones they actually qualify for.",
+      tldr: "Show each signed-in expert how well they match every role, in plain terms: \"You meet 4 of 5 must-haves\". Build it on structured facts pulled from each role, so the match is explainable and the same data can later power filters and alerts.",
+      context: "A take-home for a product role at Turing: a two-page PRD plus a web case study with annotated screenshots of today's page, mock-ups of the proposal, and the options prioritised by expected return.",
+      link: "https://shreyneil.github.io/turing-jobs-case-study/", linkText: "Read the full case study, with mock-ups" },
+
     { id: "payglocal", org: "PayGlocal", mark: "PG", color: "#0b5fff", logo: "https://www.google.com/s2/favicons?sz=128&domain=payglocal.in", year: "2024", kind: "Product case", theme: "Fintech",
       title: "Link-based payments for small merchants",
       one: "Which merchants should PayGlocal's payment links go after first, and what would make them switch?",
@@ -373,6 +382,7 @@
     var h = '<div class="chead">' + badge(c) + "<small>" + esc(c.org) + " · " + esc(c.year) + " · " + esc(c.kind) + " · " + esc(c.theme) + "</small></div>" +
       "<h2>" + esc(c.title) + '</h2><p class="t">' + esc(c.one) + "</p>" +
       '<div class="tldr rv"><span>The answer</span><p>' + esc(c.tldr) + "</p></div>";
+    if (c.link) h += '<p><a class="golink" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.linkText || "Read the full case study") + " ↗</a></p>";
     if (c.context) h += h3("Context") + '<p class="t">' + esc(c.context) + "</p>";
     if (c.facts) h += '<div class="facts">' + c.facts.map(function (f) { return "<span><b>" + esc(f[0]) + "</b> " + esc(f[1]) + "</span>"; }).join("") + "</div>";
     if (c.findings) h += h3(c.findingsTitle || "What the data says") + list(c.findings);
