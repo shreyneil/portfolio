@@ -194,6 +194,8 @@
   .prdot:hover, .prdot:focus-visible { transform: scale(1.35); }
   .osscard .more { font-family: var(--mono); font-size: 13px; margin-top: 10px; }
   .ossnote { color: var(--muted); font-size: 15px; margin-top: 12px; }
+  .offers .osscard { border-top-color: var(--signal); }
+  .offers .osscard .chose { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 12px; }
 
   .spikecard, .tab { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
   .spikecard:hover, .tab:hover { transform: translateY(-2px); box-shadow: 0 6px 18px -10px rgba(17, 26, 48, .45); }
@@ -452,6 +454,7 @@
     <a href="#areas">What I own</a>
     <a href="#work">Case studies</a>
     <a href="#journey">Journey</a>
+    <a href="#offers">Offers</a>
     <a href="#network">Graph</a>
     <a href="case-studies.html">More cases</a>
     <a href="#opensource">Open source</a>
@@ -562,6 +565,22 @@
   <p class="sub">The highlights since I started working, in order. Selecting one shows it on the chart.</p>
   <div class="spikes" id="spikelist"></div>
   <button class="btn" id="earlier" style="margin-top:14px" aria-expanded="false"></button>
+</section>
+
+<section id="offers">
+  <h2>Offers made to me</h2>
+  <p class="sub">Seven offers across my career, plus one process I left at the offer stage. I took four: Philips, VMware, Paytm and ThoughtSpot. These are the rest.</p>
+  <div class="osstats">
+    <div><b data-count="7">7</b><span>offers received</span></div>
+    <div><b data-count="4">4</b><span>offers joined</span></div>
+    <div><b>2017–2024</b><span>engineering to Senior PM</span></div>
+  </div>
+  <div class="oss offers">
+    <div class="osscard"><small>May 2024 · Manila</small><h3>PeekUp Pay</h3><p>Senior Product Manager for the fintech arm of PeekUp, a ride-hailing app competing with Grab in the Philippines.</p><span class="chose">Accepted, but a visa issue stopped the move. Joined ThoughtSpot.</span></div>
+    <div class="osscard"><small>Dec 2024 · Chennai</small><h3>Mitsogo</h3><p>Technical Product Manager. Reached the offer stage after four interview rounds.</p><span class="chose">I withdrew to join ThoughtSpot.</span></div>
+    <div class="osscard"><small>Oct 2021 · Bengaluru</small><h3>Samsung R&amp;D Institute</h3><p>Product Manager intern, through IIM Calcutta's summer placement.</p><span class="chose">Chose VMware.</span></div>
+    <div class="osscard"><small>Sep 2017 · Campus</small><h3>Wipro Digital</h3><p>Project Engineer. One of 30 selected from more than 400 applicants.</p><span class="chose">Chose Philips.</span></div>
+  </div>
 </section>
 
 <section id="network">
@@ -1524,7 +1543,7 @@
   }
 
   // ---------- reveal sections as they scroll in ----------
-  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, section > .osstats, section > .oss, section > .morecs, section > .areas, section > .crew, section > .ossnote, footer > *");
+  var revealEls = document.querySelectorAll("section > h2, section > .sub, section > .toolbar, section > .board, section > .spikes, section > .cs, section > .osstats, section > .oss, section > .oss.offers, section > .morecs, section > .areas, section > .crew, section > .ossnote, footer > *");
   revealEls.forEach(function (n) { n.classList.add("reveal"); });
   if ("IntersectionObserver" in window) {
     var rio = new IntersectionObserver(function (ents) {
