@@ -450,6 +450,7 @@
   </div>
   <div class="links">
     <a href="#areas">What I own</a>
+    <a href="#venture">Side venture</a>
     <a href="#work">Case studies</a>
     <a href="#journey">Journey</a>
     <a href="#network">Graph</a>
@@ -517,6 +518,25 @@
       <div><small>Go to market</small><b>30+</b><span>account managers, plus 2 product marketing managers</span></div>
       <div><small>Reliability</small><b>30+</b><span>site reliability engineers who run the platform</span></div>
     </div>
+  </div>
+</section>
+
+<section id="venture">
+  <h2>Building on the side</h2>
+  <p class="sub">A product I co-founded and build outside work, from the first commit to real users.</p>
+  <div class="areas">
+    <article class="area ai" style="grid-column:1/-1">
+      <small>PawPal India · co-founder · March 2026 to now</small>
+      <h3>A health record and an AI assistant for India's pets</h3>
+      <p>A free pet-care app for Indian pet parents. It works as a phone web app and on desktop.</p>
+      <ul>
+        <li><b>One verdict per pet</b>: a dashboard that says what needs attention today, such as an overdue vaccine, and the next action to take</li>
+        <li><b>Dr. Paw</b>: an AI assistant that answers from the pet's own record, suggests one-tap actions, and says when to call a real vet</li>
+        <li><b>Honest by design</b>: the app never claims what the record cannot back, so a pet with no logs is not shown as "all good"</li>
+        <li><b>Early traction with no ad spend</b>: 50 registered users, 200+ demo visitors and 100+ Instagram followers</li>
+      </ul>
+      <a href="https://pawpalindia.com/" style="margin-top:auto;align-self:flex-start;color:var(--navy);font-size:14px;font-weight:600;text-underline-offset:3px">Visit pawpalindia.com →</a>
+    </article>
   </div>
 </section>
 
@@ -725,6 +745,11 @@
       title: "Promoted to Senior Product Manager in 19 months", org: "ThoughtSpot",
       body: "From Product Manager 2 to Senior Product Manager in under two years.",
       nums: [["19", "months"]] },
+    { id: "pawpal", type: "side", kind: "product", start: 2026.19, end: NOW, when: "Mar 2026 to now",
+      title: "Co-founder", org: "PawPal India",
+      body: "A free pet-care app for Indian pet parents, built as a side project. It keeps each pet's health record, sends reminders, and has Dr. Paw, an AI assistant that answers from the pet's own record and says when to call a real vet.",
+      link: ["Visit pawpalindia.com", "https://pawpalindia.com/"],
+      nums: [["50", "registered users"], ["200+", "demo visitors"], ["100+", "Instagram followers, with no ad spend"]] },
     { id: "beta", type: "spike", kind: "product", on: "ts2", t: 2026.86, when: "Late 2026",
       title: "Deploy-forward version control APIs shipped", org: "ThoughtSpot",
       body: "Git-based deployment for analytics content, built on Object IDs: commit, promote, deploy. Competitors offer commit-forward Git APIs.",
@@ -898,7 +923,7 @@
   var FAV = "https://www.google.com/s2/favicons?sz=128&domain=", WIKI = "https://upload.wikimedia.org/wikipedia/en/";
   var ORGS = [
     ["ThoughtSpot", "TS", "#1a1f36", FAV + "thoughtspot.com"], ["Paytm", "P", "#00baf2", FAV + "paytm.com"],
-    ["VMware", "vm", "#5f6b73", FAV + "vmware.com"], ["Philips", "Ph", "#0b5ed7", FAV + "philips.com"],
+    ["VMware", "vm", "#5f6b73", FAV + "vmware.com"], ["PawPal", "PP", "#e8590c", FAV + "pawpalindia.com"], ["Philips", "Ph", "#0b5ed7", FAV + "philips.com"],
     ["Calcutta", "IIMC", "#7a1f2b", WIKI + "thumb/3/3f/IIM_Calcutta_Logo.svg/120px-IIM_Calcutta_Logo.svg.png"],
     ["Manipal", "MIT", "#e87722", WIKI + "b/be/Manipal_Tech_new_logo.png"],
     ["IIT Bombay", "IITB", "#1f3b73", WIKI + "thumb/1/1d/Indian_Institute_of_Technology_Bombay_Logo.svg/120px-Indian_Institute_of_Technology_Bombay_Logo.svg.png"],
